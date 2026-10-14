@@ -56,6 +56,7 @@ usage() {
     echo "  $0 --target antigravity           # Install all skills for Antigravity 2.x only"
     echo "  $0 --target claude --mode copy    # Copy all skills to Claude Code"
     echo "  $0 --skill brd --target codex     # Install only the 'brd' skill to Codex"
+    echo "  $0 --skill poc --target claude    # Install only the 'poc' spec skill to Claude Code"
     echo ""
     exit 0
 }

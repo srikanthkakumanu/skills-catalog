@@ -226,6 +226,38 @@
       "license": "Apache-2.0"
     },
     {
+      "name": "poc",
+      "version": "1.0.0",
+      "path": "skills/poc",
+      "entrypoint": "SKILL.md",
+      "readme": "README.md",
+      "description": "Turns a business requirement into one concise, implementation-ready SPEC.md for a time-boxed proof of concept (about 75 minutes end to end, about 35 minutes of coding) — assumptions, tech stack, rules, data contract with verified expected outputs, core logic, FR/NFR tables, edge-case and gap decisions, testable acceptance criteria, unit test cases including edge cases, implementation order, and ready-to-paste test-generation and code-generation prompts. Produces the spec only, never the code.",
+      "triggers": [
+        "/poc",
+        "poc this",
+        "spec this requirement",
+        "create SPEC.md",
+        "proof of concept spec",
+        "take-home assignment spec"
+      ],
+      "runtimes": [
+        "antigravity",
+        "claude",
+        "codex"
+      ],
+      "tags": [
+        "specification",
+        "proof-of-concept",
+        "requirements",
+        "acceptance-criteria",
+        "unit-testing",
+        "edge-cases",
+        "time-boxed",
+        "markdown"
+      ],
+      "license": "Apache-2.0"
+    },
+    {
       "name": "detailed-design",
       "version": "1.0.0",
       "path": "skills/detailed-design",
