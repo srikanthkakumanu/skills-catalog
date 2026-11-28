@@ -19,7 +19,7 @@ service-to-service calls, and not a place for domain logic.
 ## Stack
 | Component | Choice |
 |---|---|
-| Language | Java 27 (see `java-baseline.md`) |
+| Language | Java, project-confirmed version ≥17 (asked once per project — see `java-baseline.md`) |
 | Gateway | Spring Cloud Gateway 5 on Boot 4, WebFlux or Web MVC server starter — matched to the exact Boot 4 line via the compatibility matrix; Cloud trains aren't interchangeable |
 
 ## Prerequisites

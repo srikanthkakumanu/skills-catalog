@@ -1,11 +1,12 @@
 # Stacks Index
 
 Read this file first. Match a bounded context's binding constraints against the rows below, then
-open at most the one playbook that matches — per `tech-stack/SKILL.md` Directive 5, cite it by
+open at most the one playbook that matches — per `tech-stack/SKILL.md` Directive 9, cite it by
 path and stop; don't read further playbooks once one fits.
 
-Every **Spring Boot** playbook here inherits `java-baseline.md` (Java 27). It isn't a row below
-because it isn't a choice — it's a prerequisite. `python-ai-agentic.md` is the one exception: it's
+Every **Spring Boot** playbook here inherits `java-baseline.md` (the project-confirmed Java
+version, ≥17, asked once per project). It isn't a row below because it isn't a playbook choice —
+it's a prerequisite every playbook shares. `python-ai-agentic.md` is the one exception: it's
 a Python playbook, not a Spring Boot one, so it doesn't inherit this baseline.
 
 | Constraint | Playbook |
@@ -30,7 +31,7 @@ a Python playbook, not a Spring Boot one, so it doesn't inherit this baseline.
   instead of overriding it here.
 - **Constraint calls for reactive (WebFlux) AND heavy JPA/Hibernate use** → no clean fit; the two
   playbooks are mutually exclusive at the persistence layer (Hibernate is blocking). Present as
-  `pending` with the conflict named, per Directive 3 — don't force one.
+  `pending` with the conflict named, per Directive 6 — don't force one.
 - **No UI/browser-facing consumer evidenced for a context** (pure API/service-to-service) → don't
   attach `frontend-nextjs-react-typescript.md`; the evidence gate at decomposition (Directive 1)
   already said no frontend layer exists here — this isn't a playbook mismatch to route around.

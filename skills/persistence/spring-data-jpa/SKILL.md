@@ -352,8 +352,10 @@ flag cleared by `@PostPersist` and `@PostLoad`. Use the template in
 ## This Catalog's Gradle Convention
 
 *Added by skills-catalog — not part of the upstream skill above. Build tool and Java version are
-this catalog's house standard (Gradle Groovy DSL, Java 27 — see `../../../conventions/`), not
-upstream guidance.*
+this catalog's house standard (Gradle Groovy DSL; Java at the project-confirmed version, ≥17 — see
+`tech-stack/stacks/java-baseline.md`), not upstream guidance. Replace `<JAVA_VERSION>` with the
+confirmed version; if none is confirmed yet, detect it and ask once (see this skill's parent
+`SKILL.md`, Java Version).*
 
 ```gradle
 plugins {
@@ -364,7 +366,7 @@ plugins {
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(27)
+        languageVersion = JavaLanguageVersion.of(<JAVA_VERSION>)
     }
 }
 

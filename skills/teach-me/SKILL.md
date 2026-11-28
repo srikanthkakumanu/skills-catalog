@@ -14,7 +14,11 @@ metadata:
 3. **One checkpoint, then write** — after research, show the outline and ask in a single round:
    - related topics the research found that were not requested (one line each on why it matters) — which to include;
    - output format: **HTML**, **PDF**, or **Markdown**;
-   - save location, default `docs/<topic-slug>.<ext>` — ask before overwriting an existing file.
+   - save location, default `docs/<topic-slug>.<ext>` — ask before overwriting an existing file;
+   - **Java topics only:** which Java version to teach against — detect it first (`build.gradle`
+     toolchain → `.java-version` / `.sdkmanrc` → `java -version`) and offer the detected version as
+     the default: *"Detected Java `<N>`. Teach against Java `<N>`, or another version?"* Then never
+     show a feature newer than that version without labelling it "Java `<M>`+".
 
    Do not ask anything else unless the topic itself is ambiguous.
 4. **Simple English** — short sentences, everyday words, one idea per paragraph. Explain every technical term the first time it appears. Write for a smart reader who is new to the topic. No filler, no hype.

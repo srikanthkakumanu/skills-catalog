@@ -2,7 +2,7 @@
 name: configuration
 description: >
   Configuration reference for Spring Boot 4: grouped, typed @ConfigurationProperties binding, validation, profiles, and secrets. Covers 1 topic(s): configuration-properties.
-  Resolved by the implementation-guide skill for confirmed Spring Boot 4.x / Java 27
+  Resolved by the implementation-guide skill for confirmed Spring Boot 4.x / Java 17+
   contexts, cited from tech-stack playbooks by topic name; each topic can also be read directly.
 license: Apache-2.0
 compatibility: Claude Code, OpenAI Codex, Google Antigravity 2
@@ -17,6 +17,19 @@ Configuration reference for Spring Boot 4: grouped, typed @ConfigurationProperti
 |---|---|
 | [`configuration-properties/`](configuration-properties/SKILL.md) | Grouped/typed property binding, validation, profiles, secret injection. |
 
+## Java Version
+
+Ask, don't assume. Before writing or changing Java for this skill:
+
+1. Use the version already confirmed for this project (`tech-stack.md`'s `Language runtime` row, or
+   an earlier answer in this session).
+2. Otherwise detect it — `build.gradle` toolchain → `.java-version` / `.sdkmanrc` /
+   `.tool-versions` → `java -version` — and ask once, detected version first:
+   *"Detected Java `<N>` (`<source>`). Use Java `<N>`, or pick another?"* Floor is 17 (Spring Boot 4).
+3. Never use a feature newer than the confirmed version (e.g. pattern-matching `switch` and virtual
+   threads need 21+). Toolchain: `JavaLanguageVersion.of(<JAVA_VERSION>)`. Full feature table:
+   `tech-stack/stacks/java-baseline.md`.
+
 ## How to Use
 
 1. Identify which topic above matches the current task.
@@ -26,6 +39,6 @@ Configuration reference for Spring Boot 4: grouped, typed @ConfigurationProperti
 
 ## Out of Scope
 
-- Anything outside the 1 topic(s) listed above — this skill covers only Spring Boot 4.x / Java 27 configuration concerns.
+- Anything outside the 1 topic(s) listed above — this skill covers only Spring Boot 4.x / Java 17+ configuration concerns.
 - Choosing whether a project uses this stack at all — that's `tech-stack`'s decision, cited via its playbooks' "Implementation detail" lines.
 - Inlining topic content elsewhere — the topic's own `SKILL.md` is the reference; point to it, don't copy it.

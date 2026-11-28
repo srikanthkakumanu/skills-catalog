@@ -4,9 +4,13 @@
 >
 > - `skills/tech-stack/stacks/` — seven playbooks that can disqualify a fit, plus `INDEX.md` and
 >   `java-baseline.md` (Java 26). `tech-stack.md` cites a playbook by path in ≤2 lines; it never
->   embeds content (see `tech-stack/SKILL.md` Directive 5).
+>   embeds content (now `tech-stack/SKILL.md` Directive 9).
 > - `skills/implementation-guide/` — the full 31-topic migration, organized by concern under
 >   `guides/`, consumed only after `PRD.md` (Phase 7), never inlined upstream.
+>
+> Since then: the Java version is no longer fixed (26 or 27) — it is detected and asked once per
+> project (see `skills/tech-stack/stacks/java-baseline.md`), and the reference guides live at
+> `skills/<category>/<topic>/`, not `implementation-guide/guides/`.
 >
 > Kept here for the record of how the design evolved, not as current guidance.
 

@@ -14,7 +14,7 @@ Large-volume, scheduled or bulk chunk-oriented processing. Not for user-facing r
 ## Stack
 | Component | Choice |
 |---|---|
-| Language | Java 27 (see `java-baseline.md`) |
+| Language | Java, project-confirmed version ≥17 (asked once per project — see `java-baseline.md`) |
 | Framework | Spring Batch 6 (Boot 4's line — API changed materially from 5.x) |
 | Job repository | `spring-boot-starter-batch-jdbc` for persistent, restartable job metadata (the plain starter's repository is in-memory/resourceless) |
 | Scheduling | Explicit launch (`spring.batch.job.enabled=false` in a web app) — don't let jobs run on startup unintentionally |

@@ -29,7 +29,7 @@ metadata:
 13. **Context** — load `assets/tutorial-template.md` only when drafting; keep only the latest draft.
 
 ## Process
-1. **Scope** *(reasoning)* — confirm location; ask or infer audience level, the end result the reader will have, and tested versions.
+1. **Scope** *(reasoning)* — confirm location; ask or infer audience level, the end result the reader will have, and tested versions. **Java is never inferred:** detect it (`build.gradle` toolchain → `.java-version` / `.sdkmanrc` → `java -version`) and ask once, detected version first (*"Detected Java `<N>`. Write the tutorial for Java `<N>`, or another version?"*); put it in the tested-with line and the Prerequisites table, and use only features available in that version.
 2. **Outline** *(reasoning)* — sections and steps; list every file the reader will create or modify; decide whether a diagram is warranted. If the outline exceeds ~10 steps or ~600 lines, propose splitting into parts and confirm.
 3. **Draft** *(reasoning)* — fill `assets/tutorial-template.md`; apply directive 8 to each step; add a checkpoint after each step.
 4. **Diagram** *(reasoning)* — generate per directive 4, if warranted.

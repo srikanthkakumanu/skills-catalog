@@ -7,8 +7,8 @@ rules it out.
 - **Data model:** relational, ACID, standard transactional workload (Spring Data JPA + Hibernate 7,
   Jakarta Persistence 3.2)
 - **API protocol:** synchronous HTTP/REST (Spring MVC)
-- **Concurrency:** standard request-per-thread load; virtual threads (available from Java 21, so
-  present here) cover most throughput needs without moving to WebFlux
+- **Concurrency:** standard request-per-thread load; virtual threads (Java 21+ — only when the
+  project-confirmed version is 21 or newer) cover most throughput needs without moving to WebFlux
 - **Caching:** read-heavy hot paths → Spring Data Redis, cache-aside, mandatory TTL
 - **Security:** OAuth2 resource server (external IdP — Keycloak/Auth0/Okta/Cognito) or first-party
   JWT issuance, either via Spring Security 7's lambda DSL
@@ -23,7 +23,7 @@ rules it out.
 ## Stack
 | Component | Choice |
 |---|---|
-| Language | Java 27 (see `java-baseline.md`) |
+| Language | Java, project-confirmed version ≥17 (asked once per project — see `java-baseline.md`) |
 | Web | Spring MVC (`spring-boot-starter-webmvc`) |
 | Persistence | Spring Data JPA + Hibernate 7 (`jakarta.persistence.*`) |
 | Migrations | Flyway (`spring-boot-starter-flyway` — no longer pulled in transitively by JPA/JDBC starters in Boot 4) |

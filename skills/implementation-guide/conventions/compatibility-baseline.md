@@ -16,7 +16,7 @@ Recheck against official release notes before adopting a later release on any li
 | MCP Java SDK                 | 2.0.x                        |
 | Spring Cloud Gateway         | 5.0.x                        |
 | GraalVM (native compilation) | 25.x+                        |
-| Java                         | 27 only — see `../java-language-conventions/SKILL.md`      |
+| Java                         | ≥17, project-confirmed (detected, then asked once) — see `../java-language-conventions/SKILL.md` |
 | Python                       | 3.11.* — see `conventions/python/language-conventions.md` |
 | uv                           | Latest Version               |
 | Gradle                       | Latest Version               |

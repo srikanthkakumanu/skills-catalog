@@ -2,7 +2,7 @@
 
 **Decides architecture style and agentic-AI fitness from normalized requirements, produces ADRs, gated behind a mandatory confirmation checkpoint.**
 
-A focused skill for consuming requirements analysis and NFR prioritization (from `/req-nfr-analysis`), evaluating two key architectural decisions (style: monolith/modular-monolith/microservices/event-driven/serverless; agentic-AI fitness per capability), and producing MADR-formatted Architecture Decision Records with a mandatory checkpoint before lock-in. "Not applicable" is a valid verdict when no agentic capability is evidenced.
+A focused skill for consuming requirements analysis and NFR prioritization (from `/req-nfr-analysis`), evaluating two key architectural decisions (style: monolith/modular-monolith/microservices/event-driven/serverless; agentic-AI fitness per capability), and producing compact Architecture Decision Records (Decision / Why / Alternatives / Status) with a mandatory checkpoint before lock-in. "Not applicable" is a valid verdict when no agentic capability is evidenced.
 
 ## Overview
 

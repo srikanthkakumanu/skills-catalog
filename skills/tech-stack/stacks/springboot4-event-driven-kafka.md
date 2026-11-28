@@ -19,7 +19,7 @@ decoupling, audit, or replay need exists.
 ## Stack
 | Component | Choice |
 |---|---|
-| Language | Java 27 (see `java-baseline.md`) |
+| Language | Java, project-confirmed version ≥17 (asked once per project — see `java-baseline.md`) |
 | Messaging | Spring Cloud Stream on Boot 4's own messaging/test starters (not Boot 3 transitive deps) |
 | Broker | Kafka or RabbitMQ, per existing platform standard |
 | Delivery pattern | Outbox for atomicity with a local DB write; consumer-side idempotency always, regardless of any broker transaction guarantee |

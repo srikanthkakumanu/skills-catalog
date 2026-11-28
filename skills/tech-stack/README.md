@@ -10,14 +10,14 @@ This skill takes a completed `detailed-design.md` (with bounded contexts, patter
 
 **Design principle:** Different contexts — and different layers within the same context — get different stacks. That's not inconsistent; it's expected.
 
-**Output principle:** `tech-stack.md` cites, it never copies. A playbook's implementation detail belongs to the `implementation-guide` skill (Phase 7), fetched later by whatever consumes `PRD.md` — never frozen into it here. See Directive 5 in `SKILL.md`.
+**Output principle:** `tech-stack.md` cites, it never copies. A playbook's implementation detail belongs to the `implementation-guide` skill (Phase 7), fetched later by whatever consumes `PRD.md` — never frozen into it here. See Directive 9 in `SKILL.md`.
 
 ## What It Does
 
 The skill executes seven steps per bounded context:
 
 1. **Decompose** — Split the context into its present layers only (microservice/business-logic, AI/agentic, data, messaging, common infra) — not a fixed checklist applied blindly.
-2. **Policy match** — Check `stacks/defaults.md` per layer: microservice/business-logic → Java/Spring Boot 4.x/Gradle (Groovy DSL); AI/agentic → Python/uv (framework composition deferred to step 6); common-infra → Docker, Kubernetes, GitHub Actions, Redis.
+2. **Policy match** — Check `stacks/defaults.md` per layer: microservice/business-logic → Java/Spring Boot 4.x/Gradle (Groovy DSL); AI/agentic → Python/uv (framework composition deferred to step 6); common-infra → Docker, Kubernetes, GitHub Actions, Redis. The Java version is not policy-resolved: before the first Java context, it is detected (`build.gradle` toolchain, `.java-version`, `java -version`) and asked once per project, detected version first (Directive 10).
 3. **Messaging** — Pattern-based against `detailed-design.md`: event-streaming/log-style/event-sourcing → Kafka; task/work-queue → RabbitMQ; unclear → flag for individual ask.
 4. **Database** — Check `stacks/*.md` for a matching catalog entry against the context's data-architecture constraints; matched → cite it; unmatched → 2-3 tradeoff options, flagged for individual ask.
 5. **Build the table** — One row per layer, `status: pending` throughout, for the whole context at once.
@@ -45,7 +45,7 @@ A completed detailed design with all bounded contexts specified:
 - **req-nfr-analysis.md** — Hard-constraint NFRs (performance latency, scalability throughput, compliance needs)
 - **architecture-decisions.md** — Architecture style ADR and Agentic-AI fitness ADR, both `status: confirmed`. Several playbooks (`springboot4-modulith.md`, `python-ai-agentic.md`, `springboot4-ai-mcp.md`) are gated directly on these verdicts — read them before matching.
 - **stacks/defaults.md** — The standing policy: layer → default stack. Checked first, per layer, before any catalog lookup.
-- **stacks/*.md playbooks** — This catalog's vetted playbooks (see `stacks/INDEX.md` for the full matrix): `springboot4-webmvc-jpa-postgres.md` (default, synchronous/relational), `springboot4-webflux-reactive.md`, `springboot4-event-driven-kafka.md`, `springboot4-batch.md`, `springboot4-gateway.md`, `springboot4-modulith.md`, `python-ai-agentic.md` (default AI/agentic layer — LangChain/LangGraph, OpenAI SDK/Claude SDK, MCP Python SDK), `springboot4-ai-mcp.md` (rare fallback — only when deliberately hosting MCP/LLM inside an existing Spring Boot service), plus `java-baseline.md` (Java 27, every Spring Boot playbook's shared prerequisite)
+- **stacks/*.md playbooks** — This catalog's vetted playbooks (see `stacks/INDEX.md` for the full matrix): `springboot4-webmvc-jpa-postgres.md` (default, synchronous/relational), `springboot4-webflux-reactive.md`, `springboot4-event-driven-kafka.md`, `springboot4-batch.md`, `springboot4-gateway.md`, `springboot4-modulith.md`, `python-ai-agentic.md` (default AI/agentic layer — LangChain/LangGraph, OpenAI SDK/Claude SDK, MCP Python SDK), `springboot4-ai-mcp.md` (rare fallback — only when deliberately hosting MCP/LLM inside an existing Spring Boot service), plus `java-baseline.md` (Java version selection — detected, then confirmed once per project, ≥17; every Spring Boot playbook's shared prerequisite)
 
 Contexts must have clear data/API/security constraints. If a context is under-constrained (missing detail from earlier phases), flag it as such.
 
@@ -58,7 +58,7 @@ Contexts must have clear data/API/security constraints. If a context is under-co
 
 | Layer/Component | Decision (why) | Alternatives | Source | Status |
 |---|---|---|---|---|
-| Microservice / business-logic | Java 27 · Boot 4.1 · Spring MVC · Spring Data JPA | Policy default | `stacks/defaults.md` | Confirmed |
+| Microservice / business-logic | Java `<N>` (user-confirmed) · Boot 4.1 · Spring MVC · Spring Data JPA | Policy default | `stacks/defaults.md` | Confirmed |
 | Data | PostgreSQL · Flyway · UUID IDs | — | `stacks/springboot4-webmvc-jpa-postgres.md` — relational + ACID per Reliability HC; UUID IDs (Performance HC: batch writes) | Confirmed |
 | Common infra | Docker · Kubernetes · GitHub Actions · Redis | Policy default | `stacks/defaults.md` | Confirmed |
 
@@ -92,7 +92,7 @@ Assume a new context **Analytics** with constraints:
 |---|---|---|---|---|
 | Data | *[Pending]* | **Option 1:** ClickHouse + a thin Spring Boot query service. Pro: purpose-built for this query shape; Con: new operational surface, no catalog playbook to fall back on. <br> **Option 2:** PostgreSQL read replica + materialized views (`springboot4-webmvc-jpa-postgres.md` extended). Pro: no new infra, team already knows it; Con: won't hold at 50M+ rows with sub-5s latency. <br> **Option 3:** Managed warehouse (Redshift/BigQuery) + Spring Boot as the orchestration layer. Pro: scales without ops burden; Con: vendor lock-in, cost at this data volume. | No playbook matches analytical + async export combination | Pending |
 
-(After your selection, status updates to `confirmed` with the chosen option — and the rationale cell still stays at ≤2 lines, per Directive 5.)
+(After your selection, status updates to `confirmed` with the chosen option — and the rationale cell still stays at ≤2 lines, per Directive 9.)
 ```
 
 Table structure:
@@ -120,7 +120,7 @@ For each bounded context from detailed-design, split it into the layers actually
 
 Check `stacks/defaults.md` per layer:
 
-- Microservice/business-logic → Java, Spring Boot 4.x, Gradle (Groovy DSL) — see `java-baseline.md` for the Java 27 requirement
+- Microservice/business-logic → Java, Spring Boot 4.x, Gradle (Groovy DSL) — the Java version itself is detected and asked once per project, see `java-baseline.md`
 - AI/agentic (runtime) → Python, uv — framework composition (LangChain/LangGraph/OpenAI SDK/Claude SDK) is not policy-resolved, deferred to Step 6
 - Common infra → Docker, Kubernetes, GitHub Actions, Redis
 
@@ -247,7 +247,7 @@ The skill reads the detailed design and produces `tech-stack.md` with all rows (
 - **README.md** — This file; user-facing reference documentation
 - **stacks/INDEX.md** — Constraint → playbook matrix; read this first
 - **stacks/defaults.md** — Standing policy: layer → default stack, checked before any catalog lookup
-- **stacks/java-baseline.md** — Java 27 baseline, inherited by every Spring Boot playbook
+- **stacks/java-baseline.md** — Java version selection protocol (detect → confirm once, floor 17, feature gate), inherited by every Spring Boot playbook
 - **stacks/python-ai-agentic.md** — Default AI/agentic layer playbook (LangChain/LangGraph, OpenAI SDK/Claude SDK, MCP Python SDK)
 - **stacks/springboot4-*.md** — The Spring Boot capability playbooks, including the rare `springboot4-ai-mcp.md` fallback (see `stacks/INDEX.md` for the full list and what disqualifies each one)
 
@@ -297,8 +297,8 @@ Playbooks are vetted once and reused across many projects — they are this cata
 
 **v1.1** (2026-09-18):
 
-- `stacks/` populated with seven real Spring Boot 4.x playbooks plus `INDEX.md` and `java-baseline.md` (Java 27); the original omnibus `SpringBoot-4.x.md` prototype fit every constraint and disqualified nothing, so it was split and superseded
-- `SKILL.md` Directive 5 added: rationale cites the playbook by path, ≤2 lines, never copies implementation detail — that content moved to the new `implementation-guide` skill (Phase 7)
+- `stacks/` populated with seven real Spring Boot 4.x playbooks plus `INDEX.md` and `java-baseline.md` (now a detect-then-confirm Java version protocol); the original omnibus `SpringBoot-4.x.md` prototype fit every constraint and disqualified nothing, so it was split and superseded
+- `SKILL.md` Directive 9 (originally added as Directive 5): rationale cites the playbook by path, ≤2 lines, never copies implementation detail — that content moved to the new `implementation-guide` skill (Phase 7)
 - Fixed a long-standing path mismatch: `SKILL.md`/`README.md` referenced `stacks/*.md` while the directory was named `refs/`, so the catalog check could never match
 
 **v1.0** (2026-09-02):

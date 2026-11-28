@@ -1,14 +1,14 @@
 ---
 name: spring-boot-conventions
 description: >
-  House project conventions for Java 27 / Spring Boot 4.1.1 REST API projects on Gradle — layered
+  House project conventions for Java 17+ (project-confirmed version) / Spring Boot 4.1.1 REST API projects on Gradle — layered
   architecture, coding conventions, database/migration naming, REST controller shape, exception
   handling, testing, and git conventions. Loaded unconditionally for every Java context by
   implementation-guide, never resolved per-topic.
 ---
 # Java and Spring Boot Project Instructions
 
-Java 27 + Spring Boot 4.1.1 REST API. Gradle build system. PostgreSQL database with Spring Data JPA.
+Java `<JAVA_VERSION>` (the project-confirmed version, ≥17) + Spring Boot 4.1.1 REST API. Gradle build system. PostgreSQL database with Spring Data JPA.
 
 ## Workflow
 
@@ -54,7 +54,7 @@ Standard layered Spring Boot architecture:
 
 ## Coding Conventions
 
-- Java 27 (this catalog's only supported version and language-feature usage — see `../java-language-conventions/SKILL.md`): use records for DTOs, pattern matching, sealed interfaces, and newer language surface where it earns its keep
+- Java `<JAVA_VERSION>` (project-confirmed; feature gate and usage in `../java-language-conventions/SKILL.md`): use records for DTOs, sealed interfaces, and pattern matching (21+), plus newer language surface where it earns its keep — never a feature newer than the confirmed version
 - Constructor injection only — no field injection with `@Autowired`
 - Use `final` on all fields, parameters, and local variables where possible
 - DTOs are Java records, not classes:

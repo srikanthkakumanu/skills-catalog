@@ -8,7 +8,7 @@ description: >
 
 ## Spring Boot 4 baseline
 
-The examples use Java 27 (this catalog's house baseline; see `conventions/java-baseline.md`) and Jakarta APIs supported by this Boot version. Keep dependencies managed by the project's Boot BOM.
+The examples target the project-confirmed Java version (≥17; detected, then asked once — see `tech-stack/stacks/java-baseline.md`) and Jakarta APIs supported by this Boot version. Keep dependencies managed by the project's Boot BOM.
 
 ## Define the contract
 

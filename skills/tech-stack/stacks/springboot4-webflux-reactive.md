@@ -7,7 +7,7 @@ a general preference for "reactive."
 - **Data model:** reactive relational (R2DBC) or a reactive document store; not standard blocking JPA
 - **API protocol:** streaming, backpressure-sensitive, real-time/high-fan-out HTTP or WebSocket
 - **Concurrency:** high-concurrency I/O-bound workload where thread-per-request would exhaust the
-  pool even with virtual threads
+  pool even with virtual threads (Java 21+)
 
 ## Does NOT fit
 - Any call path that still uses blocking JDBC/Hibernate — wrapping a blocking call in `Mono.just`
@@ -21,7 +21,7 @@ a general preference for "reactive."
 ## Stack
 | Component | Choice |
 |---|---|
-| Language | Java 27 (see `java-baseline.md`) |
+| Language | Java, project-confirmed version ≥17 (asked once per project — see `java-baseline.md`) |
 | Web | Spring WebFlux (`spring-boot-starter-webflux`) |
 | Persistence | R2DBC (reactive relational) or reactive Spring Data Mongo — never mixed with JPA in the same context |
 | Outbound calls | Declarative `@HttpExchange` clients via `@ImportHttpServices`, `WEB_CLIENT` explicitly selected |

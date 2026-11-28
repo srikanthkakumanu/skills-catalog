@@ -20,7 +20,7 @@ operational cost. Only fits when the architecture style ADR actually calls for a
 ## Stack
 | Component | Choice |
 |---|---|
-| Language | Java 27 (see `java-baseline.md`) |
+| Language | Java, project-confirmed version ≥17 (asked once per project — see `java-baseline.md`) |
 | Structure | Spring Modulith 2.x matched to the exact Boot 4 minor (not a Boot 3 Modulith 1.x BOM) |
 | Cross-module communication | Public module API or a durable module event — never reach into another module's internal package |
 | Event durability | Persistent publication tracking — `ApplicationModuleListener` alone does not guarantee delivery |

@@ -2,7 +2,7 @@
 
 | Layer type                      | Default                            | Build tool                         |
 | ------------------------------- | ---------------------------------- | ---------------------------------- |
-| Microservice / business-logic   | Spring Boot 4.x, Java 27 — see `java-baseline.md` | Gradle (Groovy DSL) Latest Version |
+| Microservice / business-logic   | Spring Boot 4.x, Java ≥17 — version asked once per project, see `java-baseline.md` | Gradle (Groovy DSL) Latest Version |
 | AI / agentic (MCP, RAG, agents) | Python (runtime settled by policy) | uv Latest Version                  |
 | Frontend / presentation (evidence-gated — not applied by default) | Next.js 16.x / React 19 / TypeScript 5.9.x — see `frontend-nextjs-react-typescript.md` | pnpm + Next.js build toolchain |
 
@@ -24,6 +24,10 @@ and AI/agentic rows above, this layer is never added to a context automatically.
 about. Once added, the stack choice itself *is* policy-resolved (the row above) — only the layer's
 existence is gated, not the technology within it. Catalog playbook:
 `stacks/frontend-nextjs-react-typescript.md`.
+
+**Java version — not policy-resolved, ask once per project:** the Spring Boot layer is policy-backed,
+but the Java version inside it is detected and confirmed per `java-baseline.md` (detected version
+offered first, floor 17). Record it as its own `Language runtime` row.
 
 **Common infra, any layer:** Docker · Kubernetes · GitHub Actions · Redis
 

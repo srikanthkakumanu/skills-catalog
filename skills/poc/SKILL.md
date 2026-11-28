@@ -15,7 +15,7 @@ Input requirement: $ARGUMENTS
    signatures, schemas, and snippets of 5 lines or fewer.
 2. **Decide, don't offer options.** When the requirement is silent, choose the simplest sensible
    behavior and record it under Assumptions. Ask the user only if the requirement is empty or
-   contradicts itself.
+   contradicts itself — or, for a Java stack, to confirm the Java version (Directive 7).
 3. **Time box:** the scope must be buildable in about **35 minutes** of coding by Claude, including
    tests. Move everything else to Out of Scope.
 4. **Verified numbers:** every expected value in examples and ACs (scores, totals, averages,
@@ -28,6 +28,11 @@ Input requirement: $ARGUMENTS
 7. **Default stack** when the requirement names none: Python 3.11, FastAPI, Pydantic v2, Uvicorn,
    pytest, httpx (`ASGITransport`, no real ports). Add an argparse CLI only if the requirement implies
    file or batch input. Local and deterministic, with no external calls, no env vars, and the server bound to `127.0.0.1`.
+   **Java stack** (named in the requirement, or chosen by the user): never assume the Java version.
+   Detect it (`build.gradle` toolchain → `.java-version` / `.sdkmanrc` / `.tool-versions` →
+   `java -version`) and ask once, detected version first: *"Detected Java `<N>` (`<source>`). Use
+   Java `<N>` for this POC, or pick another?"* Record it in §3 Tech Stack and use only features
+   available in that version (pattern-matching `switch` and virtual threads need 21+).
 8. **Design shape:** a pure core (business logic, no I/O), one service layer, and thin adapters (API/CLI)
    that all call the same service. No speculative abstractions (YAGNI).
 9. **Size:** at most about 300 lines. Simple English. Prefer tables to prose.

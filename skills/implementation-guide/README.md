@@ -1,9 +1,9 @@
 # Implementation Guide (Phase 7)
 
-Project-invariant Spring Boot 4.x / Java 27 implementation knowledge, plus Python 3.11.x /
+Project-invariant Spring Boot 4.x / Java 17+ (project-confirmed version) implementation knowledge, plus Python 3.11.x /
 AI-agentic implementation knowledge.
 
-**Scope:** Spring Boot 4.x + Java 27 (Spring Boot 3.x was never read or migrated), Python 3.11.x
+**Scope:** Spring Boot 4.x + Java ≥17 at the version confirmed in `tech-stack.md` (Spring Boot 3.x was never read or migrated), Python 3.11.x
 for the AI-agentic layer (`stacks/python-ai-agentic.md`), and Next.js 16.x / React 19 /
 TypeScript 5.9.x for the frontend/presentation layer (`stacks/frontend-nextjs-react-typescript.md`)
 when that layer was evidence-gated in for a context. No other language or framework.
@@ -11,7 +11,7 @@ when that layer was evidence-gated in for a context. No other language or framew
 ## Why this exists
 
 `tech-stack` (Phase 5) decides *which* technology a bounded context gets, and cites a
-`stacks/*.md` playbook by path — it never inlines implementation detail (`SKILL.md` Directive 5).
+`stacks/*.md` playbook by path — it never inlines implementation detail (`tech-stack/SKILL.md` Directive 9).
 This skill resolves the detail those citations point to. It runs *after* `PRD.md` (Phase 6), resolves
 each confirmed context's playbook citation to the reference skills/conventions below, and produces project
 conventions (`CLAUDE.md`/`AGENTS.md`) — never a PRD section, never read by any upstream phase. It is
@@ -77,11 +77,11 @@ full top-level package frontmatter, not independently registered in `registry.js
 here instead of promoted to top-level because they're cross-cutting baselines rather than a
 citable topic owned by one category:
 
-- `java-language-conventions/SKILL.md` — Java 27 version/toolchain/build facts (stated identically
+- `java-language-conventions/SKILL.md` — Java version gate (project-confirmed, ≥17), toolchain/build facts (stated identically
   to `tech-stack/stacks/java-baseline.md`) plus language-feature usage (records, sealed interfaces,
   pattern matching, virtual threads, structured concurrency) with good/bad examples
 - `spring-boot-conventions/SKILL.md` — project conventions (layered structure, DTOs-as-records,
-  Flyway naming, git conventions); consistently Java 27 throughout
+  Flyway naming, git conventions); written against the project-confirmed Java version
 
 Both are loaded unconditionally for every Java context — never resolved per-context the way
 `skills/<category>/<topic>/` topics are.

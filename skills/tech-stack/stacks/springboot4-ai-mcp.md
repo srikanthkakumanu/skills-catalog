@@ -21,7 +21,7 @@ playbook does not fit an unconfirmed or "not applicable" verdict either way.
 ## Stack
 | Component | Choice |
 |---|---|
-| Language | Java 27 (see `java-baseline.md`) |
+| Language | Java, project-confirmed version ≥17 (asked once per project — see `java-baseline.md`) |
 | LLM integration | Spring AI 2.0 (Boot 4 requires 2.0; Spring AI 1.x targets Boot 3 only) |
 | MCP exposure | Spring AI's MCP server starter + native `@McpTool`/`@McpToolParam` annotations; standalone MCP Java SDK only when Spring integration is deliberately not wanted |
 | Transport | Streamable HTTP preferred over SSE for a new remote server |

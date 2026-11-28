@@ -1,5 +1,5 @@
 ---
-name: front-end
+name: frontend
 description: >
   Next.js 16 / React 19 / TypeScript 5.9 front-end (frontend or front end) reference covering component composition, App
   Router rendering and data patterns, state management, TanStack Query data fetching, React Hook

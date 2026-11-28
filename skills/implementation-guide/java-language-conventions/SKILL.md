@@ -1,43 +1,68 @@
 ---
 name: java-language-conventions
 description: >
-  Java 27 (JDK 27) baseline for this catalog — version/toolchain/build facts and language-feature
-  usage guidance (records, sealed interfaces, pattern matching, virtual threads, structured
-  concurrency). Restates tech-stack/stacks/java-baseline.md's constraint; loaded unconditionally
-  for every Java context by implementation-guide, never resolved per-topic.
+  Java baseline for this catalog — version selection (detected, then confirmed once per project,
+  Java 17 or newer), toolchain/build facts, a feature gate, and language-feature usage guidance
+  (records, sealed interfaces, pattern matching, virtual threads, structured concurrency). Restates
+  tech-stack/stacks/java-baseline.md's protocol; loaded unconditionally for every Java context by
+  implementation-guide, never resolved per-topic.
 ---
-# Java 27 (JDK 27)
+# Java Language Conventions
 
-Restates the constraint from `tech-stack/stacks/java-baseline.md` identically — read that file for
-the decision and its rationale; this file states how `implementation-guide` applies it, and covers
-both the version/toolchain facts and language-feature usage guidance in one place. Spring
-Boot–specific project conventions live in `../spring-boot-conventions/SKILL.md`.
+Restates the protocol from `tech-stack/stacks/java-baseline.md` — read that file for the full
+detection order and feature table; this file states how `implementation-guide` applies it and how
+to write Java within the confirmed version. Spring Boot–specific project conventions live in
+`../spring-boot-conventions/SKILL.md`.
 
 ## Version
 
-**Java 27 only.** Non-LTS, forward-looking house standard — not inherited from Spring Boot 4.x, which itself requires only Java 17+. No fallback to Java 21 or Java 25 LTS in this catalog's builds or CI.
+**Project-confirmed, Java 17 or newer.** Take it from `tech-stack.md`'s `Language runtime | Java <N>`
+row. If that row is missing, detect (`build.gradle` toolchain → `.java-version` / `.sdkmanrc` /
+`.tool-versions` → `java -version`) and ask once, detected version first: *"Detected Java `<N>`
+(`<source>`). Use Java `<N>` for this project, or pick another?"* Spring Boot 4.x requires 17+.
+LTS lines are 17, 21, 25; a non-LTS choice is valid unless a confirmed NFR requires LTS — then flag
+it as an Open Item, never swap silently.
 
 ## Build
 
 - Gradle, Groovy DSL only — never Kotlin DSL, never Maven
-- Explicit toolchain: `JavaLanguageVersion.of(27)`
+- Explicit toolchain: `JavaLanguageVersion.of(<JAVA_VERSION>)` — the confirmed version, never a
+  hardcoded number copied from an example
 
 ## Runtime
 
-OpenJDK or a vendor build of JDK 27 (Temurin, Corretto, Zulu, or official OpenJDK builds). Confirm your JDK provider actually publishes non-LTS builds before committing — some corporate distributions track LTS lines only.
+OpenJDK or a vendor build of the confirmed version (Temurin, Corretto, Zulu, Microsoft, or official
+OpenJDK builds). For a non-LTS version, confirm your JDK provider actually publishes it — some
+corporate distributions track LTS lines only.
+
+## Feature gate
+
+Never use a feature that is newer than the confirmed version. Each section below names its minimum.
+
+| Feature | Final in Java |
+|---|---|
+| Records | 16 |
+| Sealed classes/interfaces | 17 |
+| Pattern matching for `switch`, record patterns, virtual threads, sequenced collections | 21 |
+| Unnamed variables and patterns (`_`) | 22 |
+| Stream gatherers | 24 |
+| Flexible constructor bodies, module import declarations, scoped values | 25 |
+| Structured concurrency | still preview as of 25 — check the confirmed version's release notes |
+
+On Java 17–20, replace pattern-matching `switch` with `instanceof` pattern matching (final in 16),
+and use bounded platform-thread executors instead of virtual threads.
 
 ## Preview features
 
-Java 27 may ship features still flagged `--enable-preview` (e.g. structured concurrency, an
-evolving Vector API). These are not finalized and are out of scope for production code paths in
-this catalog — see Structured concurrency below for what's safe to use versus preview.
+Any version may ship features still flagged `--enable-preview`. These are out of scope for
+production code paths in this catalog — see Structured concurrency below.
 
 ## Does NOT fit
 
-Same disqualifiers as `java-baseline.md`: any constraint requiring an LTS runtime, or a codebase
-pinned below Java 17.
+Same disqualifiers as `java-baseline.md`: a codebase pinned below Java 17, or an LTS-required NFR
+paired with a non-LTS confirmed version (flag, don't resolve here).
 
-## Records over classes for data carriers
+## Records over classes for data carriers (Java 16+)
 
 Use a record for any immutable data holder — DTOs, value objects, command/query payloads. Compact
 constructors validate; don't hand-write `equals`/`hashCode`/`toString`/accessors.
@@ -58,7 +83,7 @@ public record CreateOrderRequest(String customerId, BigDecimal amount) {
 }
 ```
 
-## Sealed interfaces for closed domain hierarchies
+## Sealed interfaces for closed domain hierarchies (Java 17+)
 
 Use `sealed` when a type has a fixed, known set of implementations the compiler should enforce
 exhaustiveness over (state machines, result types, domain events). Don't seal a type meant to be
@@ -71,7 +96,7 @@ public record Declined(String reason) implements PaymentResult {}
 public record Pending(String reference) implements PaymentResult {}
 ```
 
-## Pattern matching for switch
+## Pattern matching for switch (Java 21+)
 
 Prefer an exhaustive `switch` expression over `instanceof` chains once a type is sealed — the
 compiler flags missing cases at the call site, not at runtime.
@@ -94,7 +119,7 @@ return switch (result) {
 Use guard conditions (`case Declined d when d.reason().equals("FRAUD")`) instead of nesting an `if`
 inside the case body.
 
-## Virtual threads
+## Virtual threads (Java 21+)
 
 Use virtual threads for I/O-bound concurrency (blocking HTTP/DB/file calls fanned out across many
 tasks) — not for CPU-bound work, where platform threads pinned to cores still win.
@@ -114,14 +139,15 @@ tight CPU-bound loops.
 
 ## Structured concurrency
 
-Still preview in Java 27 — useful for sharing a deadline/cancellation scope across subtasks, but
+Preview through at least Java 25 — check the confirmed version's release notes before treating it as final. Useful for sharing a deadline/cancellation scope across subtasks, but
 don't ship it in production code paths until it finalizes. Flag any use in review as "preview API,
 requires `--enable-preview`."
 
 ## Do NOT
 
-- Do not use raw `Thread` or unbounded thread pools for I/O-bound fan-out — use virtual threads
+- Do not use raw `Thread` or unbounded thread pools for I/O-bound fan-out — use virtual threads (21+), or a bounded executor below 21
 - Do not hand-write `equals`/`hashCode`/`toString`/getters for immutable data — use a record
 - Do not chain `instanceof` checks over a type family that could be sealed
+- Do not use a feature newer than the confirmed Java version
 - Do not ship preview-flagged APIs (structured concurrency, evolving Vector API) in production code
   paths

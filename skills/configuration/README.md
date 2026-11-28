@@ -4,7 +4,7 @@
 
 ## Overview
 
-A Spring Boot 4.x / Java 27 reference collection for configuration concerns, promoted from
+A Spring Boot 4.x / Java 17+ (project-confirmed version) reference collection for configuration concerns, promoted from
 `implementation-guide`'s internal guide catalog into a standalone, directly-triggerable skill.
 It groups 1 topic(s), each its own self-contained reference with a directive
 `SKILL.md`, bad-vs-good `examples/`, and (where applicable) copy-paste `templates/`.
@@ -17,7 +17,7 @@ It groups 1 topic(s), each its own self-contained reference with a directive
 
 ## When to Use
 
-Invoke this skill directly when working on a Spring Boot 4.x / Java 27 project and the task
+Invoke this skill directly when working on a Spring Boot 4.x / Java 17+ (project-confirmed version) project and the task
 matches one of the topics above. It is also resolved automatically by the `implementation-guide`
 skill: once `tech-stack.md` confirms a context's stack, `implementation-guide` cites the matching
 topic path here (`skills/configuration/<topic>/`) when generating project conventions.
@@ -25,7 +25,7 @@ topic path here (`skills/configuration/<topic>/`) when generating project conven
 **Do NOT use this skill for:**
 
 - Deciding whether a project should use this stack at all — that's `tech-stack`'s job.
-- Non-Spring Boot / non-Java 27 contexts — see the Python conventions under
+- Non-Spring Boot 4 or pre-Java-17 contexts — see the Python conventions under
   `skills/implementation-guide/conventions/python/` instead.
 
 ## Installation & Activation

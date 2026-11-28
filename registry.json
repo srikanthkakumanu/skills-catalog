@@ -364,7 +364,7 @@
       "path": "skills/implementation-guide",
       "entrypoint": "SKILL.md",
       "readme": "README.md",
-      "description": "Resolves confirmed tech-stack.md playbook citations against this catalog's migrated Spring Boot 4.x / Java 27 reference guides and produces project conventions (CLAUDE.md/AGENTS.md). Runs only after PRD.md exists. Makes no architecture, stack, or requirement decisions.",
+      "description": "Resolves confirmed tech-stack.md playbook citations against this catalog's migrated Spring Boot 4.x / Java 17+ reference guides (at the project-confirmed Java version) and produces project conventions (CLAUDE.md/AGENTS.md). Runs only after PRD.md exists. Makes no architecture, stack, or requirement decisions.",
       "triggers": [
         "/implementation-guide",
         "generate project conventions",
@@ -397,7 +397,7 @@
       "path": "skills/rest-api",
       "entrypoint": "SKILL.md",
       "readme": "README.md",
-      "description": "Spring Boot 4 / Spring Framework 7 REST API reference covering controller conventions, versioning, hypermedia, OpenAPI-first generation, RFC 9457 error responses, and declarative HTTP interface clients. Resolved by implementation-guide for confirmed Spring Boot 4.x / Java 27 contexts.",
+      "description": "Spring Boot 4 / Spring Framework 7 REST API reference covering controller conventions, versioning, hypermedia, OpenAPI-first generation, RFC 9457 error responses, and declarative HTTP interface clients. Resolved by implementation-guide for confirmed Spring Boot 4.x / Java 17+ contexts.",
       "triggers": [
         "/rest-api",
         "rest api conventions",
@@ -428,7 +428,7 @@
       "path": "skills/persistence",
       "entrypoint": "SKILL.md",
       "readme": "README.md",
-      "description": "Spring Boot 4 persistence reference covering JPA/Hibernate 7 entities, Redis caching, Flyway migrations, transactional patterns, and JSpecify null-safety. Resolved by implementation-guide for confirmed Spring Boot 4.x / Java 27 contexts.",
+      "description": "Spring Boot 4 persistence reference covering JPA/Hibernate 7 entities, Redis caching, Flyway migrations, transactional patterns, and JSpecify null-safety. Resolved by implementation-guide for confirmed Spring Boot 4.x / Java 17+ contexts.",
       "triggers": [
         "/persistence",
         "spring data jpa",
@@ -459,7 +459,7 @@
       "path": "skills/security",
       "entrypoint": "SKILL.md",
       "readme": "README.md",
-      "description": "Spring Boot 4 / Spring Security 7 reference for first-party JWT authentication and OAuth2 resource-server validation. Resolved by implementation-guide for confirmed Spring Boot 4.x / Java 27 contexts.",
+      "description": "Spring Boot 4 / Spring Security 7 reference for first-party JWT authentication and OAuth2 resource-server validation. Resolved by implementation-guide for confirmed Spring Boot 4.x / Java 17+ contexts.",
       "triggers": [
         "/security",
         "spring security jwt",
@@ -487,7 +487,7 @@
       "path": "skills/architecture-patterns",
       "entrypoint": "SKILL.md",
       "readme": "README.md",
-      "description": "Architectural pattern reference for Spring Boot 4 projects: domain-driven design, hexagonal architecture, layered architecture, multi-tenancy, and Spring Modulith. Resolved by implementation-guide for confirmed Spring Boot 4.x / Java 27 contexts.",
+      "description": "Architectural pattern reference for Spring Boot 4 projects: domain-driven design, hexagonal architecture, layered architecture, multi-tenancy, and Spring Modulith. Resolved by implementation-guide for confirmed Spring Boot 4.x / Java 17+ contexts.",
       "triggers": [
         "/architecture-patterns",
         "domain driven design",
@@ -518,7 +518,7 @@
       "path": "skills/messaging",
       "entrypoint": "SKILL.md",
       "readme": "README.md",
-      "description": "Messaging and edge-routing reference for Spring Boot 4: Kafka/RabbitMQ/Pulsar/JMS event-driven messaging and Spring Cloud Gateway 5 edge routing. Resolved by implementation-guide for confirmed Spring Boot 4.x / Java 27 contexts.",
+      "description": "Messaging and edge-routing reference for Spring Boot 4: Kafka/RabbitMQ/Pulsar/JMS event-driven messaging and Spring Cloud Gateway 5 edge routing. Resolved by implementation-guide for confirmed Spring Boot 4.x / Java 17+ contexts.",
       "triggers": [
         "/messaging",
         "event driven messaging",
@@ -546,7 +546,7 @@
       "path": "skills/testing",
       "entrypoint": "SKILL.md",
       "readme": "README.md",
-      "description": "Testing reference for Spring Boot 4 applications: unit, slice, and integration test structure and tooling. Resolved by implementation-guide for confirmed Spring Boot 4.x / Java 27 contexts.",
+      "description": "Testing reference for Spring Boot 4 applications: unit, slice, and integration test structure and tooling. Resolved by implementation-guide for confirmed Spring Boot 4.x / Java 17+ contexts.",
       "triggers": [
         "/testing",
         "testing pyramid",
@@ -573,7 +573,7 @@
       "path": "skills/observability",
       "entrypoint": "SKILL.md",
       "readme": "README.md",
-      "description": "Observability reference for Spring Boot 4: service-wide Actuator/Micrometer/OTLP telemetry, plus Spring AI-specific model observability. Resolved by implementation-guide for confirmed Spring Boot 4.x / Java 27 contexts.",
+      "description": "Observability reference for Spring Boot 4: service-wide Actuator/Micrometer/OTLP telemetry, plus Spring AI-specific model observability. Resolved by implementation-guide for confirmed Spring Boot 4.x / Java 17+ contexts.",
       "triggers": [
         "/observability",
         "production observability",
@@ -602,7 +602,7 @@
       "path": "skills/batch",
       "entrypoint": "SKILL.md",
       "readme": "README.md",
-      "description": "Spring Batch 6 reference for Spring Boot 4: chunk-oriented batch jobs, ETL pipelines, and restartability. Resolved by implementation-guide for confirmed Spring Boot 4.x / Java 27 contexts.",
+      "description": "Spring Batch 6 reference for Spring Boot 4: chunk-oriented batch jobs, ETL pipelines, and restartability. Resolved by implementation-guide for confirmed Spring Boot 4.x / Java 17+ contexts.",
       "triggers": [
         "/batch",
         "spring batch",
@@ -629,7 +629,7 @@
       "path": "skills/ai-integration",
       "entrypoint": "SKILL.md",
       "readme": "README.md",
-      "description": "Spring AI 2.0 reference for Spring Boot 4: LLM/ChatClient integration, RAG/embeddings, and exposing application capabilities as MCP tools. Resolved by implementation-guide for confirmed Spring Boot 4.x / Java 27 contexts.",
+      "description": "Spring AI 2.0 reference for Spring Boot 4: LLM/ChatClient integration, RAG/embeddings, and exposing application capabilities as MCP tools. Resolved by implementation-guide for confirmed Spring Boot 4.x / Java 17+ contexts.",
       "triggers": [
         "/ai-integration",
         "spring ai integration",
@@ -658,7 +658,7 @@
       "path": "skills/resilience",
       "entrypoint": "SKILL.md",
       "readme": "README.md",
-      "description": "Resilience reference for Spring Boot 4 / Spring Framework 7: native retry/concurrency-limit support and idempotency patterns for retried operations. Resolved by implementation-guide for confirmed Spring Boot 4.x / Java 27 contexts.",
+      "description": "Resilience reference for Spring Boot 4 / Spring Framework 7: native retry/concurrency-limit support and idempotency patterns for retried operations. Resolved by implementation-guide for confirmed Spring Boot 4.x / Java 17+ contexts.",
       "triggers": [
         "/resilience",
         "resilience retry spring boot",
@@ -685,7 +685,7 @@
       "path": "skills/configuration",
       "entrypoint": "SKILL.md",
       "readme": "README.md",
-      "description": "Configuration reference for Spring Boot 4: grouped, typed @ConfigurationProperties binding, validation, profiles, and secrets. Resolved by implementation-guide for confirmed Spring Boot 4.x / Java 27 contexts.",
+      "description": "Configuration reference for Spring Boot 4: grouped, typed @ConfigurationProperties binding, validation, profiles, and secrets. Resolved by implementation-guide for confirmed Spring Boot 4.x / Java 17+ contexts.",
       "triggers": [
         "/configuration",
         "configuration properties spring boot",
@@ -710,7 +710,7 @@
       "path": "skills/deployment",
       "entrypoint": "SKILL.md",
       "readme": "README.md",
-      "description": "Container-native deployment reference for Spring Boot 4: OCI images, buildpacks, AOT, and GraalVM native executables. Resolved by implementation-guide for confirmed Spring Boot 4.x / Java 27 contexts.",
+      "description": "Container-native deployment reference for Spring Boot 4: OCI images, buildpacks, AOT, and GraalVM native executables. Resolved by implementation-guide for confirmed Spring Boot 4.x / Java 17+ contexts.",
       "triggers": [
         "/deployment",
         "container native deployment",
@@ -738,7 +738,7 @@
       "path": "skills/reactive",
       "entrypoint": "SKILL.md",
       "readme": "README.md",
-      "description": "Reactive-stack reference for Spring Boot 4: fully-reactive request paths with WebFlux, Reactor, and R2DBC. Resolved by implementation-guide for confirmed Spring Boot 4.x / Java 27 contexts.",
+      "description": "Reactive-stack reference for Spring Boot 4: fully-reactive request paths with WebFlux, Reactor, and R2DBC. Resolved by implementation-guide for confirmed Spring Boot 4.x / Java 17+ contexts.",
       "triggers": [
         "/reactive",
         "webflux reactive patterns",
@@ -761,14 +761,15 @@
       "license": "Apache-2.0"
     },
     {
-      "name": "front-end",
+      "name": "frontend",
       "version": "1.0.0",
-      "path": "skills/front-end",
+      "path": "skills/frontend",
       "entrypoint": "SKILL.md",
       "readme": "README.md",
       "description": "Next.js 16 / React 19 / TypeScript frontend reference covering component composition, App Router rendering/data patterns, state management, TanStack Query data fetching, React Hook Form + Zod validation, Tailwind CSS styling, Vitest/RTL/Playwright testing, and performance/accessibility. Resolved by implementation-guide for tech-stack contexts where a frontend/presentation layer was evidence-gated in.",
       "triggers": [
         "/frontend",
+        "/front-end",
         "react component patterns",
         "nextjs app router",
         "frontend state management",
