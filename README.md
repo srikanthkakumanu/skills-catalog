@@ -4,7 +4,7 @@
 [![Runtimes](<https://img.shields.io/badge/Runtimes-Antigravity%20%7C%20Claude%20%7C%20Codex-purple.svg>)](#-runtime-compatibility-matrix)
 [![Cost Optimization](<https://img.shields.io/badge/Model%20Routing-Cost%20Tiered-brightgreen.svg>)](#-model-selection--cost-optimization-framework)
 [![Context Management](<https://img.shields.io/badge/Context%20Window-Optimized%20Budget-orange.svg>)](#-context-window-management--token-efficiency-standard)
-[![License](<https://img.shields.io/badge/License-Apache%202.0-green.svg>)](#-license)
+[![License](<https://img.shields.io/badge/License-Apache%202.0-green.svg>)](LICENSE)
 [![Tests](https://img.shields.io/badge/Tests-Passing-brightgreen.svg)](#-testing--quality-assurance)
 
 A curated, production-grade monorepo of modular **Agent Skills** engineered for cross-runtime execution across **Google Antigravity 2.x**, **Claude Code**, and **OpenAI Codex**, complying with the open **Agent Skills Standard**.
@@ -424,3 +424,5 @@ To contribute or add a new skill to `skills-catalog`:
 ## 📄 License
 
 Apache-2.0 © [Srikanth Kakumanu](https://github.com/srikanthkakumanu)
+
+Licensed under the Apache License, Version 2.0 — see [`LICENSE`](LICENSE) for the full text.
