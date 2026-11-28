@@ -49,7 +49,7 @@ once `tech-stack.md` confirms a context's frontend/presentation layer (evidence-
 ### Install
 
 ```bash
-cd /Users/skakumanu/practice/skills-catalog
+cd <path-to>/skills-catalog
 
 # Install to all runtimes (symlinks)
 ./install.sh --skill frontend

@@ -1,8 +1,8 @@
 ---
 name: spring-boot-conventions
 description: >
-  House project conventions for Java 17+ (project-confirmed version) / Spring Boot 4.1.1 REST API projects on Gradle — layered
-  architecture, coding conventions, database/migration naming, REST controller shape, exception
+  House project conventions for Java 17+ (project-confirmed version) / Spring Boot 4.1.1 REST API projects on Gradle — package
+  layout per the confirmed design style, coding conventions, database/migration naming, REST controller shape, exception
   handling, testing, and git conventions. Loaded unconditionally for every Java context by
   implementation-guide, never resolved per-topic.
 ---
@@ -12,7 +12,7 @@ Java `<JAVA_VERSION>` (the project-confirmed version, ≥17) + Spring Boot 4.1.1
 
 ## Workflow
 
-- **Implement** — constructor injection, layered architecture (see `## Architecture` below)
+- **Implement** — constructor injection, package layout per the confirmed design style (see `## Architecture` below)
 - **Secure** — apply Spring Security/OAuth2/method security per `skills/security/spring-security-jwt`
   and `skills/security/oauth2-resource-server` where the context calls for it
 - **Test** — write unit + integration tests (see `## Testing` below), run `./gradlew check`, confirm all pass
@@ -33,7 +33,13 @@ Run `./gradlew check` before committing.
 
 ## Architecture
 
-Standard layered Spring Boot architecture:
+The package layout follows the context's **confirmed design style** (`PRD.md` → Design → Design
+Style, decided at `detailed-design` step 2 by the `design-style` skill). Emit the layout from
+`skills/design-style/assets/styles/<style>.md`, filled with the project's names, and add the
+verification command `python3 <design-style>/scripts/check_style.py <src-dir> --style <style>`.
+Never fall back to the layered tree below when no style is confirmed — flag it as an Open Item.
+
+The tree below is the **`layered` style** only (controller/service/repository):
 
 - `src/main/java/com/` `—`Where all Java source files exist
   - `controller/` — REST controllers, one per resource

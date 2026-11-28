@@ -263,7 +263,7 @@
       "path": "skills/detailed-design",
       "entrypoint": "SKILL.md",
       "readme": "README.md",
-      "description": "Turns confirmed architecture decisions into bounded contexts, microservice/design pattern selection, data architecture, API contracts, and a security model. Refuses to run against unconfirmed ADRs; traces every hard-constraint NFR to a design decision or flags it unaddressed.",
+      "description": "Turns confirmed architecture decisions into bounded contexts, a user-confirmed design style per context (via design-style), microservice/design pattern selection, data architecture, API contracts, and a security model. Refuses to run against unconfirmed ADRs; traces every hard-constraint NFR to a design decision or flags it unaddressed.",
       "triggers": [
         "/detailed-design",
         "detailed design",
@@ -288,6 +288,40 @@
         "security-model",
         "phase-4-design",
         "nfr-traceability"
+      ],
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "design-style",
+      "version": "1.0.0",
+      "path": "skills/design-style",
+      "entrypoint": "SKILL.md",
+      "readme": "README.md",
+      "validator": "scripts/check_style.py",
+      "description": "Language- and framework-agnostic. Recommends a code design style (DDD, feature slices, DDD + slices, Clean Architecture, Hexagonal, or Layered) for a requirement or bounded context from cited evidence, asks the user to choose, then applies it in the project's own language and framework as a DESIGN-STYLE.md (module tree, rule ownership, dependency rules, tests) with code on request, verified by an import-direction checker for Java, Kotlin, Python, TypeScript/JavaScript, Go and C#. Runs standalone and inside detailed-design (Phase 4, step 2).",
+      "triggers": [
+        "/design-style",
+        "which design style",
+        "ddd or hexagonal",
+        "clean architecture or hexagonal",
+        "vertical slice architecture",
+        "feature folders",
+        "design style for this requirement"
+      ],
+      "runtimes": [
+        "antigravity",
+        "claude",
+        "codex"
+      ],
+      "tags": [
+        "design-style",
+        "ddd",
+        "clean-architecture",
+        "hexagonal-architecture",
+        "vertical-slice",
+        "feature-slices",
+        "architecture-decision",
+        "language-agnostic"
       ],
       "license": "Apache-2.0"
     },
@@ -382,7 +416,7 @@
       "tags": [
         "implementation-guide",
         "spring-boot-4",
-        "java-27",
+        "java-17-plus",
         "project-conventions",
         "phase-7-implementation",
         "claude-md",
@@ -418,7 +452,7 @@
         "rfc-9457",
         "http-clients",
         "spring-boot-4",
-        "java-27"
+        "java-17-plus"
       ],
       "license": "Apache-2.0"
     },
@@ -449,7 +483,7 @@
         "redis",
         "flyway",
         "spring-boot-4",
-        "java-27"
+        "java-17-plus"
       ],
       "license": "Apache-2.0"
     },
@@ -477,7 +511,7 @@
         "oauth2",
         "spring-security",
         "spring-boot-4",
-        "java-27"
+        "java-17-plus"
       ],
       "license": "Apache-2.0"
     },
@@ -487,12 +521,14 @@
       "path": "skills/architecture-patterns",
       "entrypoint": "SKILL.md",
       "readme": "README.md",
-      "description": "Architectural pattern reference for Spring Boot 4 projects: domain-driven design, hexagonal architecture, layered architecture, multi-tenancy, and Spring Modulith. Resolved by implementation-guide for confirmed Spring Boot 4.x / Java 17+ contexts.",
+      "description": "Architectural pattern reference for Spring Boot 4 projects: domain-driven design, hexagonal architecture, Clean Architecture, vertical (feature) slices, layered architecture, multi-tenancy, and Spring Modulith. The code reference for the style chosen by design-style; resolved by implementation-guide for confirmed Spring Boot 4.x / Java 17+ contexts.",
       "triggers": [
         "/architecture-patterns",
         "domain driven design",
         "hexagonal architecture",
         "layered architecture",
+        "clean architecture",
+        "vertical slice",
         "spring modulith",
         "multi tenancy"
       ],
@@ -508,7 +544,7 @@
         "spring-modulith",
         "multi-tenancy",
         "spring-boot-4",
-        "java-27"
+        "java-17-plus"
       ],
       "license": "Apache-2.0"
     },
@@ -536,7 +572,7 @@
         "rabbitmq",
         "spring-cloud-gateway",
         "spring-boot-4",
-        "java-27"
+        "java-17-plus"
       ],
       "license": "Apache-2.0"
     },
@@ -563,7 +599,7 @@
         "testing-pyramid",
         "testcontainers",
         "spring-boot-4",
-        "java-27"
+        "java-17-plus"
       ],
       "license": "Apache-2.0"
     },
@@ -592,7 +628,7 @@
         "opentelemetry",
         "spring-ai",
         "spring-boot-4",
-        "java-27"
+        "java-17-plus"
       ],
       "license": "Apache-2.0"
     },
@@ -619,7 +655,7 @@
         "spring-batch",
         "etl",
         "spring-boot-4",
-        "java-27"
+        "java-17-plus"
       ],
       "license": "Apache-2.0"
     },
@@ -648,7 +684,7 @@
         "rag",
         "embeddings",
         "spring-boot-4",
-        "java-27"
+        "java-17-plus"
       ],
       "license": "Apache-2.0"
     },
@@ -675,7 +711,7 @@
         "retry",
         "idempotency",
         "spring-boot-4",
-        "java-27"
+        "java-17-plus"
       ],
       "license": "Apache-2.0"
     },
@@ -700,7 +736,7 @@
         "configuration",
         "configuration-properties",
         "spring-boot-4",
-        "java-27"
+        "java-17-plus"
       ],
       "license": "Apache-2.0"
     },
@@ -728,7 +764,7 @@
         "graalvm",
         "buildpacks",
         "spring-boot-4",
-        "java-27"
+        "java-17-plus"
       ],
       "license": "Apache-2.0"
     },
@@ -756,7 +792,7 @@
         "reactor",
         "r2dbc",
         "spring-boot-4",
-        "java-27"
+        "java-17-plus"
       ],
       "license": "Apache-2.0"
     },

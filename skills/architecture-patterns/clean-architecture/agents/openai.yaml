@@ -1,0 +1,4 @@
+interface:
+  display_name: "Clean Architecture"
+  short_description: "Keep entities and use cases free of Spring with inward-only dependencies"
+  default_prompt: "Use $clean-architecture to implement this Spring Boot change."

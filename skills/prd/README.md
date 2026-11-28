@@ -44,7 +44,7 @@ Five completed upstream documents (all optional, but each provides content for s
 - **BRD.md** (Phase 1) — Domain, personas, use cases, scope boundaries, self-check findings
 - **req-nfr-analysis.md** (Phase 2) — Normalized FRs, NFR table (10 categories), structural findings, open questions
 - **architecture-decisions.md** (Phase 3) — Architecture Style ADR, Agentic-AI Fitness ADR (both should be confirmed), Open Items
-- **detailed-design.md** (Phase 4) — Bounded contexts, patterns, data architecture, API contracts, security model, NFR traceability, Open Items
+- **detailed-design.md** (Phase 4) — Bounded contexts, design style per context, patterns, data architecture, API contracts, security model, NFR traceability, Open Items
 - **tech-stack.md** (Phase 5) — Technology stack table (all confirmed), under-constrained flags, Open Items
 
 All documents should have `status: confirmed` for their key decisions. Pending items are flagged in Open Items, not assembled as decided.
@@ -106,6 +106,9 @@ All documents should have `status: confirmed` for their key decisions. Pending i
 - **Policy Engine:** Evaluate expenses against corporate policy
 - **Approvals:** Route expenses to approvers, track state
 - **Audit Log:** Record all decisions for compliance
+
+### Design Style
+- Expense Submission: `fdd` · Policy Engine: `ddd` · Approvals: `ddd+hexagonal` · Audit Log: `layered`
 
 ### API Contracts
 - Submission → Policy: `POST /policies/evaluate`
@@ -209,8 +212,9 @@ Follow this exact order and rules:
 - Include "Not applicable" verdicts as-is; don't drop them
 
 **7. Design** (from detailed-design.md → sections)
-- Pull: Bounded Contexts, Pattern Selection, Data Architecture, API Contracts, Security Model
+- Pull: Bounded Contexts, Design Style, Pattern Selection, Data Architecture, API Contracts, Security Model
 - Condense to one line per item
+- Design Style: confirmed rows only, `<Context>: <style>`; a `pending` style goes to Open Items
 - Include NFR Traceability table in full
 
 **8. Tech Stack** (from tech-stack.md → stack table)
@@ -273,7 +277,7 @@ Invoke this skill when:
 ### Install
 
 ```bash
-cd /Users/skakumanu/practice/skills-catalog
+cd <path-to>/skills-catalog
 
 # Install to all runtimes (symlinks)
 ./install.sh --skill prd
@@ -322,19 +326,25 @@ The skill reads the five upstream documents and produces `PRD.md` with all secti
 
 ## Pipeline Context
 
-This skill is **Phase 6** of the complete BRD → Requirements → Architecture → Design → Stack → PRD pipeline:
+`brd` → `req-nfr-analysis` → `architecture-decisions` → `detailed-design` (+ `design-style`) → `tech-stack` → `prd` → `implementation-guide`
 
-- **Phase 1 (brd):** Product concept → BRD
-- **Phase 2 (req-nfr-analysis):** BRD → normalized requirements
-- **Phase 3 (architecture-decisions):** Requirements → confirmed architecture
-- **Phase 4 (detailed-design):** Architecture → detailed design
-- **Phase 5 (tech-stack):** Design → technology choices per context
-- **Phase 6 (prd - this skill):** All five files → unified PRD (pure assembly)
-- **Phase 7 (future):** PRD → implementation plan, code structure, deployment
+| Phase | Skill | Consumes → Produces | User checkpoint |
+|---|---|---|---|
+| 1 | `brd` | product concept → `BRD.md` | self-check findings flagged, never silently fixed |
+| 2 | `req-nfr-analysis` | `BRD.md` → `req-nfr-analysis.md` | one batched round of open questions |
+| 3 | `architecture-decisions` | FRs + Hard-Constraint NFRs → `architecture-decisions.md` (deployment style, agentic-AI fitness) | ADRs `pending` → `confirmed` |
+| 4 | `detailed-design` | confirmed ADRs → `detailed-design.md` | **step 2: design style per context via `design-style`** (language-free) |
+| 5 | `tech-stack` | `detailed-design.md` → `tech-stack.md` | Java version once per project; batch + individual row confirmation |
+| 6 | `prd` ← **this skill** | all five files → `PRD.md` | none — assembly only; unresolved items go to Open Items |
+| 7 | `implementation-guide` | `PRD.md` + `tech-stack.md` → `CLAUDE.md` / `AGENTS.md` | none — resolves citations and binds the design style to each context's language |
 
-This skill is the bridge between product decisions and engineering implementation.
+Each phase reads only confirmed upstream output and never re-decides it; anything still `pending` blocks the step that needs it and is routed back. Utilities (`poc`, `teach-me`, `tutorial-author`, `arch-diagram-generator`) and the reference skills (`architecture-patterns`, `rest-api`, `persistence`, …, `frontend`) sit outside the pipeline.
 
 ## Version History
+
+**v1.1** (2026-11-29):
+
+- Design manifest row adds `detailed-design.md` → Design Style (confirmed rows only, `<Context>: <style>`); a `pending` style goes to Open Items
 
 **v1.0** (2026-09-02):
 

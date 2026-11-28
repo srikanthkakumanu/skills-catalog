@@ -16,7 +16,7 @@ It is built for technical topics (a framework, a protocol, a tool, a language fe
 
 1. **Researches the topic** — web search and official documentation when the runtime has them, the current repository when the topic is about it. The lesson says when no research was possible, and ends with the sources used.
 2. **Builds an ordered outline** — topics, sub-topics, and sub-sub-topics, each relying only on what came before.
-3. **Asks you once, before writing** — which of the related topics it found should be included, which format you want (HTML, PDF, or Markdown), and where to save the file (default `docs/<topic-slug>.<ext>`).
+3. **Asks you once, before writing** — which of the related topics it found should be included, which format you want (HTML, PDF, or Markdown), and where to save the file (default `docs/<topic-slug>.<ext>`). For a Java topic, the same round also asks which Java version to teach against, offering the version it detected first; features newer than that version are labelled "Java N+".
 4. **Writes in simple English** — short sentences, everyday words, every term explained on first use.
 5. **Keeps it the right size** — each sub-topic properly explained, nothing padded; proposes splitting into parts when a topic is too big for one read.
 6. **Shows easy examples in order** — code labelled with its file, configuration with file, key, value, and before/after.

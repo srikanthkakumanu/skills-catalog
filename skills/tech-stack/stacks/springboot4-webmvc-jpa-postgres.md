@@ -45,4 +45,5 @@ rules it out.
 `implementation-guide` (Phase 7) — spring-data-jpa, flyway-migrations, transactional-patterns,
 spring-data-redis, rest-api-conventions, problem-details-rfc9457, api-versioning, hateoas,
 openapi-first, http-interface-clients, oauth2-resource-server, spring-security-jwt,
-layered-architecture, null-safety, testing-pyramid, resilience-retry, configuration-properties.
+null-safety, testing-pyramid, resilience-retry, configuration-properties — plus the design-style
+topic(s) for the context's confirmed Design Style (resolved by `implementation-guide` Directive 10).

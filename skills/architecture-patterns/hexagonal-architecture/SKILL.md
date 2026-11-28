@@ -1,9 +1,10 @@
 ---
 name: hexagonal-architecture
 description: >
-  Use when the project follows hexagonal (ports & adapters) architecture. Prevents domain
-  code from depending on Spring or JPA. Use when you see packages like domain/, application/,
-  infrastructure/, or adapters/ in the project structure.
+  Use when the project follows, or the design-style skill selected, hexagonal (ports & adapters)
+  architecture — packages like port/in, port/out, adapter/in, adapter/out, or *UseCase / *Port
+  interfaces. Prevents domain code from depending on Spring or JPA. A plain domain/ + application/
+  + infra/ layout without ports is DDD layering — see domain-driven-design.
 ---
 
 # Hexagonal Architecture

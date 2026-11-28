@@ -14,15 +14,17 @@ This skill takes a completed `detailed-design.md` (with bounded contexts, patter
 
 ## What It Does
 
-The skill executes seven steps per bounded context:
+The skill executes nine steps per bounded context (step 3 runs once per project):
 
-1. **Decompose** — Split the context into its present layers only (microservice/business-logic, AI/agentic, data, messaging, common infra) — not a fixed checklist applied blindly.
-2. **Policy match** — Check `stacks/defaults.md` per layer: microservice/business-logic → Java/Spring Boot 4.x/Gradle (Groovy DSL); AI/agentic → Python/uv (framework composition deferred to step 6); common-infra → Docker, Kubernetes, GitHub Actions, Redis. The Java version is not policy-resolved: before the first Java context, it is detected (`build.gradle` toolchain, `.java-version`, `java -version`) and asked once per project, detected version first (Directive 10).
-3. **Messaging** — Pattern-based against `detailed-design.md`: event-streaming/log-style/event-sourcing → Kafka; task/work-queue → RabbitMQ; unclear → flag for individual ask.
-4. **Database** — Check `stacks/*.md` for a matching catalog entry against the context's data-architecture constraints; matched → cite it; unmatched → 2-3 tradeoff options, flagged for individual ask.
-5. **Build the table** — One row per layer, `status: pending` throughout, for the whole context at once.
-6. **Ask** — Batch-confirm every policy-backed row in one question per context ("confirm these, or override any row"). Then ask individually, one row at a time, for anything the policy didn't resolve.
-7. **Update status** — `confirmed` per response, chosen option retained (alternatives discarded).
+1. **Decompose** — Split the context into its present layers only (microservice/business-logic, AI/agentic, data, messaging, common infra, and frontend only where evidenced) — not a fixed checklist applied blindly.
+2. **Frontend evidence check** — Include a frontend/presentation layer only when the BRD or `detailed-design.md` evidences a browser/UI consumer; omit it for service-to-service contexts; ask when it's ambiguous, before building that context's table.
+3. **Java version** — Not policy-resolved: before the first Java context, detect it (`build.gradle` toolchain, `.java-version`/`.sdkmanrc`/`.tool-versions`, `java -version`) and ask once per project, detected version first (Directive 10). Recorded as a `Language runtime` row.
+4. **Policy match** — Check `stacks/defaults.md` per layer: microservice/business-logic → Java/Spring Boot 4.x/Gradle (Groovy DSL); AI/agentic → Python/uv (framework composition asked at step 8); frontend → Next.js 16 / React 19 / TypeScript 5.9; common-infra → Docker, Kubernetes, GitHub Actions, Redis.
+5. **Messaging** — Pattern-based against `detailed-design.md`: event-streaming/log-style/event-sourcing → Kafka; task/work-queue → RabbitMQ; unclear → flag for individual ask.
+6. **Database** — Check `stacks/*.md` for a matching catalog entry against the context's data-architecture constraints; matched → cite it; unmatched → 2-3 tradeoff options, flagged for individual ask.
+7. **Build the table** — One row per layer, `status: pending` throughout, for the whole context at once.
+8. **Ask** — Batch-confirm every policy-backed row in one question per context ("confirm these, or override any row"). Then ask individually, one row at a time, for anything the policy didn't resolve.
+9. **Update status** — `confirmed` per response, chosen option retained (alternatives discarded).
 
 Output is always `tech-stack.md` with one table per bounded context. No row can remain `pending`; the deliverable is only valid when all are confirmed.
 
@@ -205,7 +207,7 @@ Invoke this skill when:
 ### Install
 
 ```bash
-cd /Users/skakumanu/practice/skills-catalog
+cd <path-to>/skills-catalog
 
 # Install to all runtimes (symlinks)
 ./install.sh --skill tech-stack
@@ -243,7 +245,7 @@ The skill reads the detailed design and produces `tech-stack.md` with all rows (
 
 ## Files
 
-- **SKILL.md** — Persona directives and 7-step layer-decomposition process
+- **SKILL.md** — Persona directives and 9-step layer-decomposition process
 - **README.md** — This file; user-facing reference documentation
 - **stacks/INDEX.md** — Constraint → playbook matrix; read this first
 - **stacks/defaults.md** — Standing policy: layer → default stack, checked before any catalog lookup
@@ -260,17 +262,19 @@ The skill reads the detailed design and produces `tech-stack.md` with all rows (
 
 ## Pipeline Context
 
-This skill is **Phase 5** of the complete BRD → Requirements → Architecture → Design → Stack → Implementation pipeline:
+`brd` → `req-nfr-analysis` → `architecture-decisions` → `detailed-design` (+ `design-style`) → `tech-stack` → `prd` → `implementation-guide`
 
-- **Phase 1 (brd):** Product concept → BRD
-- **Phase 2 (req-nfr-analysis):** BRD → normalized requirements
-- **Phase 3 (architecture-decisions):** Normalized requirements → confirmed architecture
-- **Phase 4 (detailed-design):** Confirmed architecture → detailed design (bounded contexts, patterns, data, APIs, security)
-- **Phase 5 (tech-stack - this skill):** Detailed design → technology stack choices per context, per layer
-- **Phase 6 (prd):** All five upstream artifacts → `PRD.md` — the single source of truth for decisions
-- **Phase 7 (implementation-guide):** Runs *after* `PRD.md`, never before — resolves the topic names each playbook cites into project conventions and implementation detail. Not read by `tech-stack` or `prd`.
+| Phase | Skill | Consumes → Produces | User checkpoint |
+|---|---|---|---|
+| 1 | `brd` | product concept → `BRD.md` | self-check findings flagged, never silently fixed |
+| 2 | `req-nfr-analysis` | `BRD.md` → `req-nfr-analysis.md` | one batched round of open questions |
+| 3 | `architecture-decisions` | FRs + Hard-Constraint NFRs → `architecture-decisions.md` (deployment style, agentic-AI fitness) | ADRs `pending` → `confirmed` |
+| 4 | `detailed-design` | confirmed ADRs → `detailed-design.md` | **step 2: design style per context via `design-style`** (language-free) |
+| 5 | `tech-stack` ← **this skill** | `detailed-design.md` → `tech-stack.md` | Java version once per project; batch + individual row confirmation |
+| 6 | `prd` | all five files → `PRD.md` | none — assembly only; unresolved items go to Open Items |
+| 7 | `implementation-guide` | `PRD.md` + `tech-stack.md` → `CLAUDE.md` / `AGENTS.md` | none — resolves citations and binds the design style to each context's language |
 
-Each phase's output feeds into the next. Tech stacks are locked to detailed design specifications; implementation detail is resolved later, on demand, by whatever consumes `PRD.md` — never frozen into it upstream.
+Each phase reads only confirmed upstream output and never re-decides it; anything still `pending` blocks the step that needs it and is routed back. Utilities (`poc`, `teach-me`, `tutorial-author`, `arch-diagram-generator`) and the reference skills (`architecture-patterns`, `rest-api`, `persistence`, …, `frontend`) sit outside the pipeline.
 
 ## Playbook Catalog Structure
 
@@ -286,6 +290,13 @@ Each phase's output feeds into the next. Tech stacks are locked to detailed desi
 Playbooks are vetted once and reused across many projects — they are this catalog's "proven practices." See `stacks/INDEX.md` for the full constraint matrix.
 
 ## Version History
+
+**v1.3** (2026-11-29):
+
+- Directive 9 restored: cite a playbook by path in ≤2 lines, never copy its detail (was referenced as "Directive 5" elsewhere)
+- Directive 10 + Process step 3: the Java version is detected and asked once per project (floor 17), recorded as a `Language runtime` row — no longer hardcoded to 27
+- Directive 5 now defines `under-constrained` contexts, used by `prd` and `implementation-guide`
+- Process renumbered to 9 steps; Web MVC + JPA playbook cites the confirmed design style's topic instead of always `layered-architecture`
 
 **v1.2** (2026-09-20):
 

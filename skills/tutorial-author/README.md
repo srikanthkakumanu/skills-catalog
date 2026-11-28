@@ -13,7 +13,7 @@ It follows the Diátaxis definition of a tutorial: learning-oriented, one guided
 ## What It Does
 
 1. **Asks where to write the file** — default `docs/TUTORIAL.md`; asks before overwriting an existing file.
-2. **Scopes the tutorial** — audience level, the end result, and the versions it is tested with.
+2. **Scopes the tutorial** — audience level, the end result, and the versions it is tested with. A Java version is never inferred: it is detected, then confirmed with you once, and only features available in that version are used.
 3. **Explains the concept** — 1–3 short paragraphs, terms defined on first use.
 4. **Adds an architecture diagram when it helps** — via [`arch-diagram-generator`](../arch-diagram-generator/README.md), saved under `images/` beside the tutorial. Falls back to an inline Mermaid block when that skill is unavailable or the picture is a sequence/flow.
 5. **Builds a table of contents** — every section (H2) and sub-section (H3), nested and linked.

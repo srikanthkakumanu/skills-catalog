@@ -44,6 +44,7 @@ a Python playbook, not a Spring Boot one, so it doesn't inherit this baseline.
   attribute of the chosen playbook's Stack row, not a separate axis.
 - **Security** (OAuth2 resource server vs. first-party JWT) — stated inside each playbook's Stack
   row where relevant; depends on whether tokens are issued by an external IdP or first-party.
-- **Architectural patterns** (DDD, hexagonal, layered) — selected at `detailed-design` (Phase 4),
+- **Design style** (DDD, feature slices, Clean, Hexagonal, Layered) — selected per context at
+  `detailed-design` (Phase 4) step 2 via the `design-style` skill,
   not here; any Spring Boot playbook can carry any of them. Implementation guidance lives in Phase
   7 regardless of which stack playbook was chosen.

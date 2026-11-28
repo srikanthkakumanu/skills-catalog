@@ -148,7 +148,7 @@ Invoke this skill when:
 ### Install
 
 ```bash
-cd /Users/skakumanu/practice/skills-catalog
+cd <path-to>/skills-catalog
 
 # Install to all runtimes (symlinks)
 ./install.sh --skill brd
@@ -188,6 +188,23 @@ The skill reads the concept and produces `BRD.md` with domain, personas, use cas
 
 - **SKILL.md** — Persona directives and cognitive execution protocol
 - **README.md** — This file; user-facing reference documentation
+
+## Pipeline Context
+
+`brd` → `req-nfr-analysis` → `architecture-decisions` → `detailed-design` (+ `design-style`) → `tech-stack` → `prd` → `implementation-guide`
+
+| Phase | Skill | Consumes → Produces | User checkpoint |
+|---|---|---|---|
+| 1 | `brd` ← **this skill** | product concept → `BRD.md` | self-check findings flagged, never silently fixed |
+| 2 | `req-nfr-analysis` | `BRD.md` → `req-nfr-analysis.md` | one batched round of open questions |
+| 3 | `architecture-decisions` | FRs + Hard-Constraint NFRs → `architecture-decisions.md` (deployment style, agentic-AI fitness) | ADRs `pending` → `confirmed` |
+| 4 | `detailed-design` | confirmed ADRs → `detailed-design.md` | **step 2: design style per context via `design-style`** (language-free) |
+| 5 | `tech-stack` | `detailed-design.md` → `tech-stack.md` | Java version once per project; batch + individual row confirmation |
+| 6 | `prd` | all five files → `PRD.md` | none — assembly only; unresolved items go to Open Items |
+| 7 | `implementation-guide` | `PRD.md` + `tech-stack.md` → `CLAUDE.md` / `AGENTS.md` | none — resolves citations and binds the design style to each context's language |
+
+Each phase reads only confirmed upstream output and never re-decides it; anything still `pending` blocks the step that needs it and is routed back. Utilities (`poc`, `teach-me`, `tutorial-author`, `arch-diagram-generator`) and the reference skills (`architecture-patterns`, `rest-api`, `persistence`, …, `frontend`) sit outside the pipeline.
+
 
 ## Out of Scope
 

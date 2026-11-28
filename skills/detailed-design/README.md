@@ -12,14 +12,15 @@ This skill takes a confirmed `architecture-decisions.md` (with both ADRs locked 
 
 ## What It Does
 
-The skill executes exactly six sequential steps:
+The skill executes seven sequential steps:
 
 1. **Bounded Contexts** — Derive from the confirmed style ADR's topology (monolith splits into modules, microservices defines service boundaries). Name each context and state its one-line responsibility.
-2. **Pattern Selection** — Choose one microservice/integration pattern per context, plus at most 1–2 design patterns (e.g., CQRS, saga, event sourcing). Each pattern must trace to a **named coordination problem**, not general best practice.
-3. **Data Architecture** — For each context: DB-per-context vs shared? Driven by hard-constraint NFRs (scalability, consistency, audit needs). Event sourcing/CQRS only where an explicit audit/replay/read-write-mismatch requirement exists.
-4. **API Contracts** — One line per context boundary: protocol + versioning. Human-in-loop gates from the agentic-AI ADR are shown as separate endpoints/steps, not folded into the main flow.
-5. **Security Model** — Authentication/authorization per context; agentic capability's autonomous vs. gated actions stated explicitly, matching API contracts.
-6. **NFR Traceability** — Walk every hard-constraint NFR. Name the design decision that addresses it, or flag it unaddressed.
+2. **Design Style** *(checkpoint)* — For each context, the `design-style` skill (pipeline mode) recommends a code design style — `fdd`, `ddd`, `ddd-fdd`, `clean`, `hexagonal`, `ddd+clean`, `ddd+hexagonal`, or `layered` — from cited signals (rule complexity, CRUD/speed, feature count, replaceability, external systems/channels, future split). You confirm or pick another; nothing later in that context is drafted while its style is `pending`. The chosen style shapes the remaining steps (e.g. a separate framework-free domain model for DDD/Clean/Hexagonal, named driven ports for Hexagonal).
+3. **Pattern Selection** — Choose one microservice/integration pattern per context, plus at most 1–2 design patterns (e.g., CQRS, saga, event sourcing). Each pattern must trace to a **named coordination problem**, not general best practice.
+4. **Data Architecture** — For each context: DB-per-context vs shared? Driven by hard-constraint NFRs (scalability, consistency, audit needs). Event sourcing/CQRS only where an explicit audit/replay/read-write-mismatch requirement exists.
+5. **API Contracts** — One line per context boundary: protocol + versioning. Human-in-loop gates from the agentic-AI ADR are shown as separate endpoints/steps, not folded into the main flow.
+6. **Security Model** — Authentication/authorization per context; agentic capability's autonomous vs. gated actions stated explicitly, matching API contracts.
+7. **NFR Traceability** — Walk every hard-constraint NFR. Name the design decision that addresses it, or flag it unaddressed.
 
 Output is always `detailed-design.md` with six sections. Every HC NFR is accounted for (addressed or flagged).
 
@@ -54,6 +55,15 @@ All ADRs must be confirmed (`status: confirmed`). If any are pending, the skill 
 | Policy Engine | Evaluate expenses against corporate policy | Sync, read-heavy cache layer (performance HC) |
 | Approvals | Route expenses to approvers, track state | Saga (distributed transaction across Submission + Policy) |
 | Audit Log | Record all decisions for compliance | Event sourcing (Compliance HC: immutable audit trail) |
+
+## Design Style
+
+| Context | Style | Why (signals) | Alternatives | Status |
+|---------|-------|---------------|--------------|--------|
+| Expense Submission | `fdd` | C: upload + list screens; no rule invariants | `ddd-fdd` if validation rules grow | confirmed |
+| Policy Engine | `ddd` | R: spend limits, category rules change quarterly | `ddd+clean` if rules must run outside Spring | confirmed |
+| Approvals | `ddd+hexagonal` | R: approval state machine; X: email + Audit events + HR API | `ddd-fdd` if integrations drop to one | confirmed |
+| Audit Log | `layered` | append-only writes, no business rules | `fdd` | confirmed — user-selected over recommendation `fdd` |
 
 ## Pattern Selection
 
@@ -207,7 +217,30 @@ Read the confirmed style ADR. If it says:
 
 Name each context (one noun), state its one-line responsibility, and note which microservice pattern it uses (e.g., "Async task queue," "Saga," "CQRS," "Event sourcing," or "None" for simple sync request/response).
 
-### Step 2: Pattern Selection
+### Step 2: Design Style (checkpoint)
+
+For each context, run the `design-style` skill in pipeline mode with that context's FRs,
+Hard-Constraint NFRs and the style ADR. It extracts six signals with cited evidence — rule
+complexity (R), CRUD/speed (C), many features (F), replaceability (P), external systems or channels
+(X), future split / several teams (S) — and composes one style:
+
+| Signals | Typical style |
+|---|---|
+| C, no R | `fdd` (feature slices) |
+| R | `ddd` |
+| R + F | `ddd-fdd` |
+| P (± R) | `clean` / `ddd+clean` |
+| X (± R) | `hexagonal` / `ddd+hexagonal` |
+| existing controller/service/repository code | `layered` (keep) |
+
+All contexts' recommendations are shown in one table, then you confirm or pick another per context.
+The decision is **language-free** — the programming language is chosen later at `tech-stack`, and
+`implementation-guide` writes the layout in that language. Steps 3–5 for a context wait until its
+style is `confirmed`, because the style changes them: DDD, Clean and Hexagonal need a separate
+framework-free domain model and persistence model; Hexagonal names its driven ports in the data and
+API sections.
+
+### Step 3: Pattern Selection
 
 For each context, ask: **What coordination problem exists?**
 
@@ -228,7 +261,7 @@ Select at most 1 microservice/integration pattern + at most 1–2 design pattern
 - **Solution**: The pattern name and brief mechanism
 - **Implementation**: Concrete tool/technology (e.g., RabbitMQ, Redis, Kafka, event store)
 
-### Step 3: Data Architecture
+### Step 4: Data Architecture
 
 For each context, decide:
 
@@ -249,7 +282,7 @@ For each context, decide:
 - Event sourcing: Only if an explicit audit/replay/non-repudiation HC NFR exists (e.g., Compliance)
 - CQRS: Only if read/write models differ significantly AND performance HC requires separate scaling
 
-### Step 4: API Contracts
+### Step 5: API Contracts
 
 For each context boundary (internal or external), define:
 
@@ -260,7 +293,7 @@ For each context boundary (internal or external), define:
 
 **Critical for agentic-AI:** If the agentic-AI ADR says an action is gated (requires human approval), show that gate as a separate endpoint or explicit approval step. E.g., don't fold a human approval into a single `/process` endpoint; split into `/process/auto` (system) + `/process/approve` (human).
 
-### Step 5: Security Model
+### Step 6: Security Model
 
 Define per-context:
 
@@ -287,7 +320,7 @@ Define per-context:
 - Autonomous: Rule-based, deterministic decisions (e.g., expense category rules)
 - Gated: Decisions with uncertainty or high business impact (e.g., approval, large refunds)
 
-### Step 6: NFR Traceability
+### Step 7: NFR Traceability
 
 Walk the HC NFRs from the req-nfr-analysis table. For each:
 
@@ -298,7 +331,7 @@ Walk the HC NFRs from the req-nfr-analysis table. For each:
    - HC Compliance #3 ("GDPR audit trail") → "Event sourcing in Audit Log"
 2. **If unaddressed**, flag it clearly:
 
-   - "HC Security #4 (encryption at rest) — deferred to Phase 4 (implementation)"
+   - "HC Security #4 (encryption at rest) — Unaddressed: no design decision yet; carried to PRD Open Items"
    - "HC Scalability #5 (100k users) — addressed by async queue, but DBA review needed for DB connection pooling"
 
 Table format:
@@ -306,7 +339,7 @@ Table format:
 | HC NFR | Category    | Requirement | Addressed By          | Design Decision                    |
 | ------ | ----------- | ----------- | --------------------- | ---------------------------------- |
 | #1     | Performance | <500ms p95  | **Addressed**   | Read-cache-aside (Policy Engine)   |
-| #2     | Compliance  | Audit trail | **Unaddressed** | Deferred to Phase 4 implementation |
+| #2     | Compliance  | Audit trail | **Unaddressed** | No design decision yet — PRD Open Item |
 
 ## When to Use
 
@@ -320,7 +353,7 @@ Invoke this skill when:
 **Do NOT use this skill for:**
 
 - Unconfirmed architecture (if any ADR is `pending`, this skill refuses to run)
-- Tech stack selection (database brand, ORM framework, etc. — that's Phase 4+)
+- Tech stack selection (database brand, ORM framework, programming language — that's Phase 5, `tech-stack`)
 - Re-deciding architecture or agentic-AI fitness (those are locked in confirmed ADRs)
 - Test/deployment plans (separate concern)
 
@@ -329,7 +362,7 @@ Invoke this skill when:
 ### Install
 
 ```bash
-cd /Users/skakumanu/practice/skills-catalog
+cd <path-to>/skills-catalog
 
 # Install to all runtimes (symlinks)
 ./install.sh --skill detailed-design
@@ -367,29 +400,37 @@ The skill reads the confirmed architecture decisions and produces `detailed-desi
 
 ## Files
 
-- **SKILL.md** — Persona directives and 6-step execution protocol
+- **SKILL.md** — Persona directives and 7-step execution protocol (step 2 delegates to `design-style`)
 - **README.md** — This file; user-facing reference documentation
 
 ## Out of Scope
 
-- **Tech stack selection** — Database brand, ORM, web framework, deployment platform (Phase 4+)
+- **Tech stack selection** — Database brand, ORM, web framework, language, deployment platform (Phase 5, `tech-stack`)
 - **Re-deciding architecture or agentic-AI fitness** — Those are locked in confirmed ADRs
 - **Test and deployment strategies** — Separate phase
 - **Implementation details** — Code structure, configuration, CI/CD pipelines
 
 ## Pipeline Context
 
-This skill is **Phase 3** of the BRD → Requirements → Architecture → Design → Implementation pipeline:
+`brd` → `req-nfr-analysis` → `architecture-decisions` → `detailed-design` (+ `design-style`) → `tech-stack` → `prd` → `implementation-guide`
 
-- **Phase 1 (brd):** Product concept → BRD (domain, personas, use cases, scope, self-check)
-- **Phase 2 (req-nfr-analysis):** BRD → normalized requirements (FRs, 10 NFR categories, structural findings)
-- **Phase 3 (architecture-decisions):** Normalized requirements → confirmed architecture (style + agentic-AI ADRs)
-- **Phase 4 (detailed-design - this skill):** Confirmed architecture → detailed design (bounded contexts, patterns, data, APIs, security, NFR traceability)
-- **Phase 5 (future):** Detailed design → implementation plan, tech stack, code structure
+| Phase | Skill | Consumes → Produces | User checkpoint |
+|---|---|---|---|
+| 1 | `brd` | product concept → `BRD.md` | self-check findings flagged, never silently fixed |
+| 2 | `req-nfr-analysis` | `BRD.md` → `req-nfr-analysis.md` | one batched round of open questions |
+| 3 | `architecture-decisions` | FRs + Hard-Constraint NFRs → `architecture-decisions.md` (deployment style, agentic-AI fitness) | ADRs `pending` → `confirmed` |
+| 4 | `detailed-design` ← **this skill** | confirmed ADRs → `detailed-design.md` | **step 2: design style per context via `design-style`** (language-free) |
+| 5 | `tech-stack` | `detailed-design.md` → `tech-stack.md` | Java version once per project; batch + individual row confirmation |
+| 6 | `prd` | all five files → `PRD.md` | none — assembly only; unresolved items go to Open Items |
+| 7 | `implementation-guide` | `PRD.md` + `tech-stack.md` → `CLAUDE.md` / `AGENTS.md` | none — resolves citations and binds the design style to each context's language |
 
-Each phase's output feeds into the next. Design is locked only to **confirmed** architecture.
+Each phase reads only confirmed upstream output and never re-decides it; anything still `pending` blocks the step that needs it and is routed back. Utilities (`poc`, `teach-me`, `tutorial-author`, `arch-diagram-generator`) and the reference skills (`architecture-patterns`, `rest-api`, `persistence`, …, `frontend`) sit outside the pipeline.
 
 ## Version History
+
+**v1.1** (2026-11-29):
+
+- New step 2, Design Style — per-context code design style from the `design-style` skill, user-confirmed checkpoint; later steps renumbered 3–7
 
 **v1.0** (2026-09-02):
 

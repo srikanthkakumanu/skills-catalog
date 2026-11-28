@@ -1,9 +1,11 @@
 ---
 name: layered-architecture
 description: >
-  Use when generating or modifying any Spring Boot class — controllers, services, repositories,
-  DTOs, mappers, or configuration. Enforces strict layer separation and prevents business logic
-  from leaking across boundaries.
+  Use when the project follows, or the design-style skill selected, the layered style
+  (controller/, service/, repository/ packages) and you are generating or modifying controllers,
+  services, repositories, DTOs, mappers, or configuration. Enforces strict layer separation and
+  prevents business logic from leaking across boundaries. Not for DDD, Clean, Hexagonal or
+  feature-slice codebases — use their topics instead.
 ---
 
 # Layered Architecture

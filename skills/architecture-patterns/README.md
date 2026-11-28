@@ -1,13 +1,18 @@
 # Architecture Patterns Skill
 
-**Architectural pattern reference for Spring Boot 4 projects: domain-driven design, hexagonal architecture, layered architecture, multi-tenancy, and Spring Modulith.**
+**Architectural pattern reference for Spring Boot 4 projects: domain-driven design, hexagonal architecture, Clean Architecture, vertical (feature) slices, layered architecture, multi-tenancy, and Spring Modulith.**
 
 ## Overview
 
 A Spring Boot 4.x / Java 17+ (project-confirmed version) reference collection for architecture patterns concerns, promoted from
 `implementation-guide`'s internal guide catalog into a standalone, directly-triggerable skill.
-It groups 5 topic(s), each its own self-contained reference with a directive
+It groups 7 topic(s), each its own self-contained reference with a directive
 `SKILL.md`, bad-vs-good `examples/`, and (where applicable) copy-paste `templates/`.
+
+**Java version:** never assumed. Before writing Java, the skill uses the project's confirmed
+version (`tech-stack.md`'s `Language runtime` row) or detects it (`build.gradle` toolchain,
+`.java-version`, `java -version`) and asks you once — see `SKILL.md` → Java Version. Code never
+uses a feature newer than that version.
 
 ## What It Covers
 
@@ -15,6 +20,8 @@ It groups 5 topic(s), each its own self-contained reference with a directive
 |---|---|---|
 | `domain-driven-design` | Domain models, aggregates, value objects, domain events, repositories. | `domain-driven-design/` |
 | `hexagonal-architecture` | Ports & adapters — keeping domain code free of Spring/JPA dependencies. | `hexagonal-architecture/` |
+| `clean-architecture` | Clean Architecture rings — entities, interactors, input/output boundaries, presenters, gateways. | `clean-architecture/` |
+| `vertical-slice` | Feature slices ("FDD") — one folder per capability, pure or on a DDD domain model. | `vertical-slice/` |
 | `layered-architecture` | Strict controller/service/repository layer separation. | `layered-architecture/` |
 | `multi-tenancy` | Tenant resolution, DB/schema isolation, Hibernate 7 tenancy, reactive tenant context. | `multi-tenancy/` |
 | `spring-modulith` | Modular monolith verification — module APIs, dependency rules, reliable module events. | `spring-modulith/` |
@@ -29,15 +36,18 @@ topic path here (`skills/architecture-patterns/<topic>/`) when generating projec
 **Do NOT use this skill for:**
 
 - Deciding whether a project should use this stack at all — that's `tech-stack`'s job.
-- Non-Spring Boot 4 or pre-Java-17 contexts — see the Python conventions under
-  `skills/implementation-guide/conventions/python/` instead.
+- Deciding which design style (DDD, feature slices, Clean, Hexagonal, Layered) to use — that's the
+  `design-style` skill's job; this skill is the code reference once it is chosen.
+- Non-Spring Boot 4 or pre-Java-17 contexts — the `design-style` skill applies the same styles in
+  any language (`skills/design-style/assets/languages.md`); Python conventions live under
+  `skills/implementation-guide/conventions/python/`.
 
 ## Installation & Activation
 
 ### Install
 
 ```bash
-cd /Users/skakumanu/practice/skills-catalog
+cd <path-to>/skills-catalog
 
 # Install to all runtimes (symlinks)
 ./install.sh --skill architecture-patterns

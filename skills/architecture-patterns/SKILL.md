@@ -1,7 +1,7 @@
 ---
 name: architecture-patterns
 description: >
-  Architectural pattern reference for Spring Boot 4 projects: domain-driven design, hexagonal architecture, layered architecture, multi-tenancy, and Spring Modulith. Covers 5 topic(s): domain-driven-design, hexagonal-architecture, layered-architecture, multi-tenancy, spring-modulith.
+  Architectural pattern reference for Spring Boot 4 projects: domain-driven design, hexagonal architecture, Clean Architecture, vertical (feature) slices, layered architecture, multi-tenancy, and Spring Modulith. Covers 7 topic(s): domain-driven-design, hexagonal-architecture, clean-architecture, vertical-slice, layered-architecture, multi-tenancy, spring-modulith. Which design style a project uses is decided by the design-style skill; this skill is the code reference for it.
   Resolved by the implementation-guide skill for confirmed Spring Boot 4.x / Java 17+
   contexts, cited from tech-stack playbooks by topic name; each topic can also be read directly.
 license: Apache-2.0
@@ -9,7 +9,11 @@ compatibility: Claude Code, OpenAI Codex, Google Antigravity 2
 ---
 # Architecture Patterns Skill
 
-Architectural pattern reference for Spring Boot 4 projects: domain-driven design, hexagonal architecture, layered architecture, multi-tenancy, and Spring Modulith.
+Architectural pattern reference for Spring Boot 4 projects: domain-driven design, hexagonal architecture, Clean Architecture, vertical (feature) slices, layered architecture, multi-tenancy, and Spring Modulith.
+
+Choosing *which* design style to use is the `design-style` skill's job; once a style is chosen (or
+detected in the codebase), apply the matching topic below. Use one dependency style per
+application — Clean or Hexagonal, not both.
 
 ## Topics
 
@@ -17,7 +21,9 @@ Architectural pattern reference for Spring Boot 4 projects: domain-driven design
 |---|---|
 | [`domain-driven-design/`](domain-driven-design/SKILL.md) | Domain models, aggregates, value objects, domain events, repositories. |
 | [`hexagonal-architecture/`](hexagonal-architecture/SKILL.md) | Ports & adapters — keeping domain code free of Spring/JPA dependencies. |
-| [`layered-architecture/`](layered-architecture/SKILL.md) | Strict controller/service/repository layer separation. |
+| [`clean-architecture/`](clean-architecture/SKILL.md) | Clean Architecture rings — entities, interactors with input/output boundaries, presenters, gateways. |
+| [`vertical-slice/`](vertical-slice/SKILL.md) | Feature slices ("FDD") — one folder per capability, pure or on a DDD domain model. |
+| [`layered-architecture/`](layered-architecture/SKILL.md) | Strict controller/service/repository layer separation — when the project uses or selected the layered style. |
 | [`multi-tenancy/`](multi-tenancy/SKILL.md) | Tenant resolution, DB/schema isolation, Hibernate 7 tenancy, reactive tenant context. |
 | [`spring-modulith/`](spring-modulith/SKILL.md) | Modular monolith verification — module APIs, dependency rules, reliable module events. |
 
@@ -43,6 +49,7 @@ Ask, don't assume. Before writing or changing Java for this skill:
 
 ## Out of Scope
 
-- Anything outside the 5 topic(s) listed above — this skill covers only Spring Boot 4.x / Java 17+ architecture patterns concerns.
+- Choosing the design style — that's the `design-style` skill.
+- Anything outside the 7 topic(s) listed above — this skill covers only Spring Boot 4.x / Java 17+ architecture patterns concerns.
 - Choosing whether a project uses this stack at all — that's `tech-stack`'s decision, cited via its playbooks' "Implementation detail" lines.
 - Inlining topic content elsewhere — the topic's own `SKILL.md` is the reference; point to it, don't copy it.

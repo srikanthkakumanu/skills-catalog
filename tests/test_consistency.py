@@ -4,6 +4,8 @@ Cross-reference consistency checks for the catalog: skill naming, path reference
 directive references, and the "Java version is asked, never hardcoded" rule.
 """
 
+from __future__ import annotations
+
 import json
 import re
 import unittest
@@ -24,6 +26,7 @@ JAVA_PIN_PATTERNS = [
 JAVA_SKILLS = [
     "tech-stack",
     "implementation-guide",
+    "design-style",
     "poc",
     "teach-me",
     "tutorial-author",
@@ -111,6 +114,21 @@ class TestCatalogConsistency(unittest.TestCase):
                     f"{path.relative_to(REPO_ROOT)} pins a Java version ('{match.group(0) if match else ''}'); "
                     "use the project-confirmed version instead",
                 )
+
+    def test_design_style_topics_resolve(self):
+        """Every architecture-patterns topic named in implementation-guide's style mapping exists,
+        and every style card names a topic that exists."""
+        topics_dir = SKILLS_DIR / "architecture-patterns"
+        mapping = (SKILLS_DIR / "implementation-guide" / "SKILL.md").read_text(encoding="utf-8")
+        line = next(row for row in mapping.splitlines() if row.startswith("10. **Design style"))
+        for topic in re.findall(r"→ ([a-z-]+)(?: \+ ([a-z-]+))?", line):
+            for name in filter(None, topic):
+                if name == "that":
+                    continue
+                self.assertTrue((topics_dir / name / "SKILL.md").is_file(), f"missing topic {name}")
+        for card in (SKILLS_DIR / "design-style" / "assets" / "styles").glob("*.md"):
+            for name in re.findall(r"`architecture-patterns/([a-z-]+)`", card.read_text(encoding="utf-8")):
+                self.assertTrue((topics_dir / name / "SKILL.md").is_file(), f"{card.name} cites missing {name}")
 
     def test_java_skills_ask_for_version(self):
         for name in JAVA_SKILLS:

@@ -9,6 +9,11 @@ A Spring Boot 4.x / Java 17+ (project-confirmed version) reference collection fo
 It groups 1 topic(s), each its own self-contained reference with a directive
 `SKILL.md`, bad-vs-good `examples/`, and (where applicable) copy-paste `templates/`.
 
+**Java version:** never assumed. Before writing Java, the skill uses the project's confirmed
+version (`tech-stack.md`'s `Language runtime` row) or detects it (`build.gradle` toolchain,
+`.java-version`, `java -version`) and asks you once — see `SKILL.md` → Java Version. Code never
+uses a feature newer than that version.
+
 ## What It Covers
 
 | Topic | What it covers | Path |
@@ -33,7 +38,7 @@ topic path here (`skills/configuration/<topic>/`) when generating project conven
 ### Install
 
 ```bash
-cd /Users/skakumanu/practice/skills-catalog
+cd <path-to>/skills-catalog
 
 # Install to all runtimes (symlinks)
 ./install.sh --skill configuration

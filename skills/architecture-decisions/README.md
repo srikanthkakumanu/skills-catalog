@@ -56,7 +56,7 @@ The analysis must identify:
 
 **Alternatives:**
 - Microservices: Would add network latency, eventual consistency burden, operational complexity (3-person team cannot support 4+ services in production)
-- Event-Driven: Adds learning curve, overkill for single-cadence deployments; deferred to Phase 2 if async messaging becomes critical
+- Event-Driven: Adds learning curve, overkill for single-cadence deployments; revisit if async messaging becomes critical
 
 **Status:** Pending
 
@@ -73,7 +73,7 @@ The analysis must identify:
 - Framing claim flagged in req-nfr-analysis: unsupported (no auto-reconciliation UC)
 
 **Gap:**
-If "AI-driven" is intended, Phase 2 should clarify: which decisions are autonomous vs. human-approved? Currently, all decision-making is human-in-the-loop.
+If "AI-driven" is intended, route back to `req-nfr-analysis` (Phase 2) to clarify: which decisions are autonomous vs. human-approved? Currently, all decision-making is human-in-the-loop.
 
 **Status:** Pending
 ```
@@ -177,7 +177,7 @@ Invoke this skill when:
 
 **Do NOT use this skill for:**
 
-- Tech stack selection (database, framework, language — those are Phase 3+)
+- Tech stack selection (database, framework, language — that's Phase 5, `tech-stack`)
 - Component-level or detailed design (those are downstream)
 - Test/deploy/CI-CD planning (separate concern)
 - Resolving contradictions or filling BRD gaps (those are upstream in req-nfr-analysis)
@@ -187,7 +187,7 @@ Invoke this skill when:
 ### Install
 
 ```bash
-cd /Users/skakumanu/practice/skills-catalog
+cd <path-to>/skills-catalog
 
 # Install to all runtimes (symlinks)
 ./install.sh --skill architecture-decisions
@@ -230,19 +230,25 @@ The skill reads the requirements analysis and produces `architecture-decisions.m
 
 ## Out of Scope
 
-- **Tech stack, component design, patterns, data/API/security detail** — Those are Phase 3+ decisions (detailed design, implementation planning).
+- **Tech stack, component design, code design style, patterns, data/API/security detail** — Those are Phase 4+ decisions (`detailed-design` with `design-style`, then `tech-stack`).
 - **Test and deployment strategies** — Separate concern; addressed after architecture is locked.
 - **Resolving upstream contradictions or filling BRD gaps** — Those belong in req-nfr-analysis. Architecture decisions assume a clean, analyzed requirements set.
 
 ## Pipeline Context
 
-This skill is **Phase 2** of the BRD → Requirements → Architecture → PRD pipeline:
+`brd` → `req-nfr-analysis` → `architecture-decisions` → `detailed-design` (+ `design-style`) → `tech-stack` → `prd` → `implementation-guide`
 
-- **Phase 1 (req-nfr-analysis):** Normalize requirements, extract and prioritize NFRs, identify gaps
-- **Phase 2 (this skill):** Decide architecture style and agentic-AI fitness; produce ADRs with checkpoint gate
-- **Phase 3 (future):** Detailed design (tech stack, component structure, API contracts, deployment plan)
+| Phase | Skill | Consumes → Produces | User checkpoint |
+|---|---|---|---|
+| 1 | `brd` | product concept → `BRD.md` | self-check findings flagged, never silently fixed |
+| 2 | `req-nfr-analysis` | `BRD.md` → `req-nfr-analysis.md` | one batched round of open questions |
+| 3 | `architecture-decisions` ← **this skill** | FRs + Hard-Constraint NFRs → `architecture-decisions.md` (deployment style, agentic-AI fitness) | ADRs `pending` → `confirmed` |
+| 4 | `detailed-design` | confirmed ADRs → `detailed-design.md` | **step 2: design style per context via `design-style`** (language-free) |
+| 5 | `tech-stack` | `detailed-design.md` → `tech-stack.md` | Java version once per project; batch + individual row confirmation |
+| 6 | `prd` | all five files → `PRD.md` | none — assembly only; unresolved items go to Open Items |
+| 7 | `implementation-guide` | `PRD.md` + `tech-stack.md` → `CLAUDE.md` / `AGENTS.md` | none — resolves citations and binds the design style to each context's language |
 
-Each phase's output feeds into the next.
+Each phase reads only confirmed upstream output and never re-decides it; anything still `pending` blocks the step that needs it and is routed back. Utilities (`poc`, `teach-me`, `tutorial-author`, `arch-diagram-generator`) and the reference skills (`architecture-patterns`, `rest-api`, `persistence`, …, `frontend`) sit outside the pipeline.
 
 ## Version History
 

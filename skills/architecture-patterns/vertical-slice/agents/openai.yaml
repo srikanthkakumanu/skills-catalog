@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vertical Slices"
+  short_description: "Organize Spring code by feature, optionally on a DDD domain model"
+  default_prompt: "Use $vertical-slice to implement this Spring Boot change."

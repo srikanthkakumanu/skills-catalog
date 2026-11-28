@@ -25,7 +25,7 @@ It writes the spec only. It never writes application code or test code.
 - A business requirement as text: `/poc <requirement>`
 - Or a path to a file that contains it: `/poc requirements.txt`
 
-A tech stack or constraints inside the requirement override the default stack (Python 3.11, FastAPI, Pydantic v2, pytest, httpx; local, deterministic, bound to `127.0.0.1`).
+A tech stack or constraints inside the requirement override the default stack (Python 3.11, FastAPI, Pydantic v2, pytest, httpx; local, deterministic, bound to `127.0.0.1`). If the stack is Java, the skill never assumes a version: it detects one (`build.gradle` toolchain, `.java-version`/`.sdkmanrc`/`.tool-versions`, `java -version`), asks you once with the detected version first, and records it in §3 Tech Stack.
 
 ## Output: `SPEC.md`
 
